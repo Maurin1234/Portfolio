@@ -1,12 +1,738 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maurin Tomaschett — Multimedia Producer</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cormorant Garamond & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0c0e0e',
+                            surface: '#141716',
+                            card: '#181c1a',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                            teal: '#3eb8bf',
+                            tealHover: '#339da3',
+                            muted: '#9ba39f',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Verstecke den Standard-Cursor auf Geräten mit Pointer */
+        @media (pointer: fine) {
+            body, a, button, input, textarea, select {
+                cursor: none !important;
+            }
+        }
+
+        /* Rotierender Kreis-Text */
+        .rotating-badge {
+            animation: rotateText 22s linear infinite;
+        }
+
+        @keyframes rotateText {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Kameramarker & Viewfinder Linien */
+        .viewfinder-corner {
+            width: 24px;
+            height: 24px;
+            border-color: rgba(62, 184, 191, 0.55);
+            pointer-events: none;
+        }
+
+        /* Subtiler Bildzoom bei Hover */
+        .project-card:hover .project-img {
+            transform: scale(1.04);
+        }
+
+        /* Glatter Custom Cursor */
+        #custom-cursor-follower {
+            pointer-events: none;
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                        background-color 0.25s ease, 
+                        border-color 0.25s ease, 
+                        opacity 0.25s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0e0e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242b28;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3eb8bf;
+        }
+    </style>
 </head>
-<body>
-  <h1>Hallo Maurin</h1>
+<body class="bg-[#0c0e0e] text-[#e3e8e5] font-sans antialiased selection:bg-brand-teal selection:text-black relative overflow-x-hidden">
+
+    <!-- CUSTOM CURSOR -->
+    <div id="custom-cursor-dot" class="fixed top-0 left-0 w-2 h-2 bg-brand-teal rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block"></div>
+    <div id="custom-cursor-follower" class="fixed top-0 left-0 w-10 h-10 border border-brand-teal/60 rounded-full pointer-events-none z-[9998] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center hidden md:flex">
+        <span id="cursor-text" class="text-[9px] font-mono uppercase tracking-widest text-black font-bold opacity-0 transition-opacity duration-200"></span>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6 px-6 sm:px-12 flex items-center justify-between backdrop-blur-md bg-[#0c0e0e]/50 border-b border-white/5">
+        <!-- Logo -->
+        <a href="#hero" class="group flex flex-col cursor-none">
+            <span class="font-serif text-lg tracking-[0.2em] uppercase font-medium text-white group-hover:text-brand-teal transition-colors">
+                Maurin Tomaschett
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.25em] text-brand-muted uppercase">
+                Multimedia Producer
+            </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-10">
+            <a href="#showreel" class="font-mono text-xs uppercase tracking-[0.2em] text-[#cbd5d0] hover:text-brand-teal transition-colors py-1">Showreel</a>
+            <a href="#projects" class="font-mono text-xs uppercase tracking-[0.2em] text-[#cbd5d0] hover:text-brand-teal transition-colors py-1">Projekte</a>
+            <a href="#services" class="font-mono text-xs uppercase tracking-[0.2em] text-[#cbd5d0] hover:text-brand-teal transition-colors py-1">Leistungen</a>
+            <a href="#about" class="font-mono text-xs uppercase tracking-[0.2em] text-[#cbd5d0] hover:text-brand-teal transition-colors py-1">Über mich</a>
+            
+            <a href="#contact" class="px-6 py-2.5 bg-brand-teal hover:bg-brand-tealHover text-black font-mono text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-200 shadow-lg shadow-brand-teal/20 active:scale-95">
+                Kontakt
+            </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-toggle" aria-label="Menü öffnen" class="lg:hidden text-white hover:text-brand-teal p-2 focus:outline-none">
+            <i class="fa-solid fa-bars-staggered text-xl"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0c0e0e]/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center px-10 space-y-6 lg:hidden">
+        <button id="mobile-close" aria-label="Menü schließen" class="absolute top-7 right-7 text-2xl text-brand-muted hover:text-white">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span class="font-mono text-[11px] text-brand-teal uppercase tracking-[0.3em]">Navigation</span>
+        <a href="#showreel" class="mobile-nav-link text-3xl font-serif text-white hover:text-brand-teal">Showreel</a>
+        <a href="#projects" class="mobile-nav-link text-3xl font-serif text-white hover:text-brand-teal">Ausgewählte Arbeiten</a>
+        <a href="#services" class="mobile-nav-link text-3xl font-serif text-white hover:text-brand-teal">Leistungen & Disziplinen</a>
+        <a href="#about" class="mobile-nav-link text-3xl font-serif text-white hover:text-brand-teal">Über Maurin</a>
+        <a href="#contact" class="mobile-nav-link mt-6 inline-block text-center py-3 px-6 bg-brand-teal text-black font-mono text-xs font-semibold uppercase tracking-widest">Projekt starten</a>
+    </div>
+
+    <main>
+        <!-- HERO SECTION (Inspiriert vom Bildstil: Großes Bild, Kamera-Fokus-Marker, Edle Typografie) -->
+        <section id="hero" class="relative w-full min-h-screen flex items-end justify-between pb-16 sm:pb-24 px-6 sm:px-14 overflow-hidden pt-32">
+            <!-- Background Image mit feinem Film Grain Overlay -->
+            <div class="absolute inset-0 -z-20">
+                <img 
+                    src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2200&q=85" 
+                    alt="Wildnis und Natur Fotografie" 
+                    class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+                    id="hero-bg-img"
+                />
+                <!-- Gradient-Vignette & Abdunklung -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0c0e0e] via-[#0c0e0e]/40 to-[#0c0e0e]/50"></div>
+                <div class="absolute inset-0 bg-radial-gradient from-transparent via-[#0c0e0e]/30 to-[#0c0e0e]/80"></div>
+            </div>
+
+            <!-- Viewfinder / Kamera Sucher Details -->
+            <div class="absolute top-28 left-8 sm:left-14 viewfinder-corner border-t-2 border-l-2"></div>
+            <div class="absolute top-28 right-8 sm:right-14 viewfinder-corner border-t-2 border-r-2"></div>
+            <div class="absolute bottom-10 left-8 sm:left-14 viewfinder-corner border-b-2 border-l-2"></div>
+            <div class="absolute bottom-10 right-8 sm:right-14 viewfinder-corner border-b-2 border-r-2"></div>
+
+            <!-- Zentraler Viewfinder Fokusrahmen (wie im Bild) -->
+            <div class="absolute top-1/2 right-1/4 -translate-y-1/2 pointer-events-none hidden md:flex items-center justify-center opacity-85">
+                <div class="relative w-14 h-14 border border-brand-teal/40 rounded-sm">
+                    <span class="absolute -top-1 -left-1 w-2 h-2 border-t-2 border-l-2 border-brand-teal"></span>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 border-t-2 border-r-2 border-brand-teal"></span>
+                    <span class="absolute -bottom-1 -left-1 w-2 h-2 border-b-2 border-l-2 border-brand-teal"></span>
+                    <span class="absolute -bottom-1 -right-1 w-2 h-2 border-b-2 border-r-2 border-brand-teal"></span>
+                    <div class="w-1.5 h-1.5 bg-brand-teal/70 rounded-full mx-auto my-auto mt-6"></div>
+                </div>
+            </div>
+
+            <!-- HERO CONTENT LINKS -->
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center space-x-3 mb-5 px-3 py-1 rounded bg-black/40 border border-white/10 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-brand-teal animate-pulse"></span>
+                    <span class="font-mono text-[11px] text-[#cbd5d0] uppercase tracking-[0.25em]">Verfügbar für Produktionen & Regie</span>
+                </div>
+
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-serif font-light text-white leading-[0.98] tracking-tight">
+                    Wild things,<br>
+                    <span class="italic font-normal">patiently.</span>
+                </h1>
+
+                <p class="mt-6 text-base sm:text-lg text-[#cbd5d0] font-sans font-light max-w-xl leading-relaxed">
+                    Kino-Dokumentationen, visuelle Narrative und Multimedia-Produktionen. Von unberührten Landschaften bis hin zu präzisem Sound- und Post-Production Design.
+                </p>
+
+                <!-- Scroll / Explore Indicator im Stil des Referenzbilds -->
+                <div class="mt-12 flex items-center space-x-6">
+                    <a href="#projects" class="group relative flex items-center justify-center w-24 h-24 cursor-none" aria-label="Zur Galerie scrollen">
+                        <!-- Rotierender SVG Textkreis -->
+                        <svg class="absolute inset-0 w-full h-full rotating-badge" viewBox="0 0 100 100">
+                            <defs>
+                                <path id="textCircle" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                            </defs>
+                            <text class="text-[9.5px] font-mono uppercase tracking-[0.26em] fill-brand-teal">
+                                <textPath xlink:href="#textCircle">
+                                    • ENTER THE GALLERY • DISCOVER •
+                                </textPath>
+                            </text>
+                        </svg>
+                        <!-- Pfeil in der Mitte -->
+                        <div class="w-10 h-10 rounded-full border border-brand-teal/40 group-hover:border-brand-teal group-hover:bg-brand-teal/10 flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-arrow-down text-brand-teal text-xs transform group-hover:translate-y-0.5 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <div class="flex flex-col">
+                        <span class="font-mono text-xs uppercase tracking-[0.25em] text-white">Showreel 2026</span>
+                        <span class="font-mono text-[11px] text-brand-muted uppercase tracking-[0.2em]">4K UHD • Sound Design • Directing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HERO METADATA RECHTS -->
+            <div class="hidden xl:flex flex-col items-end space-y-4 font-mono text-[11px] text-brand-muted tracking-[0.2em] relative z-10">
+                <div class="flex items-center space-x-3">
+                    <span class="text-brand-teal">ISO</span>
+                    <span>400</span>
+                    <span class="text-white/20">|</span>
+                    <span class="text-brand-teal">SHUTTER</span>
+                    <span>1/50s</span>
+                    <span class="text-white/20">|</span>
+                    <span class="text-brand-teal">FPS</span>
+                    <span>24.00</span>
+                </div>
+                <div class="text-right">
+                    <span>LOCATION: 46.8508° N, 9.5320° E (SWITZERLAND)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOWREEL TEASER SEKTION -->
+        <section id="showreel" class="py-24 px-6 sm:px-14 border-t border-brand-border bg-[#0e1110]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="font-mono text-xs text-brand-teal tracking-[0.3em] uppercase block mb-2">Cinematic Reel</span>
+                        <h2 class="text-3xl sm:text-5xl font-serif text-white">Immersive Welten erschaffen</h2>
+                    </div>
+                    <p class="font-mono text-xs text-brand-muted uppercase tracking-widest mt-4 md:mt-0">
+                        Länge: 01:42 Min &mdash; Sound an empfohlen
+                    </p>
+                </div>
+
+                <!-- Video Showcase Box -->
+                <div class="relative w-full aspect-video rounded-md overflow-hidden bg-brand-surface border border-brand-border group cursor-pointer shadow-2xl interactive-preview" data-cursor="PLAY">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80" 
+                        alt="Showreel Preview" 
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700 ease-out"
+                    >
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                        <div class="w-20 h-20 rounded-full border border-white/30 group-hover:border-brand-teal bg-black/60 group-hover:bg-brand-teal/20 backdrop-blur-md flex items-center justify-center transition-all duration-300 transform group-hover:scale-110">
+                            <i class="fa-solid fa-play text-white group-hover:text-brand-teal text-xl translate-x-0.5"></i>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-6 left-6 right-6 flex justify-between items-end pointer-events-none">
+                        <div>
+                            <span class="font-mono text-[10px] text-brand-teal uppercase tracking-widest block">Multimedia Producer Reel</span>
+                            <span class="font-serif text-xl sm:text-2xl text-white">Maurin Tomaschett — Reel 2026</span>
+                        </div>
+                        <span class="font-mono text-xs text-white/70 px-3 py-1 bg-black/60 backdrop-blur rounded border border-white/10">4K HDR</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELECTED PROJECTS GRID -->
+        <section id="projects" class="py-28 px-6 sm:px-14 bg-[#0c0e0e]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col sm:flex-row justify-between sm:items-end mb-14 border-b border-brand-border pb-6">
+                    <div>
+                        <span class="font-mono text-xs text-brand-teal uppercase tracking-[0.3em] block mb-2">Ausgewählte Arbeiten</span>
+                        <h2 class="text-4xl sm:text-5xl font-serif text-white">Produktionen & Dokumentationen</h2>
+                    </div>
+
+                    <!-- Filter Tags -->
+                    <div class="flex flex-wrap gap-2 mt-6 sm:mt-0 font-mono text-xs">
+                        <button class="filter-btn px-4 py-2 border border-brand-teal bg-brand-teal/10 text-brand-teal uppercase tracking-wider transition-all" data-filter="all">Alle</button>
+                        <button class="filter-btn px-4 py-2 border border-brand-border hover:border-brand-teal text-brand-muted hover:text-white uppercase tracking-wider transition-all" data-filter="film">Film / Video</button>
+                        <button class="filter-btn px-4 py-2 border border-brand-border hover:border-brand-teal text-brand-muted hover:text-white uppercase tracking-wider transition-all" data-filter="photo">Fotografie</button>
+                        <button class="filter-btn px-4 py-2 border border-brand-border hover:border-brand-teal text-brand-muted hover:text-white uppercase tracking-wider transition-all" data-filter="audio">Sound Design</button>
+                    </div>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Projekt 1 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="film" data-cursor="VIEW">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80" alt="Alpen Licht" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Doc Film</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Echoes of the High Peaks</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Dokumentarfilm & Original Score</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 2 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="photo" data-cursor="VIEW">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80" alt="Morgenlicht Nebel" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Fotografie</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Silent Valley Chronicles</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Editorial Print & Fine Art Serie</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 3 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="film" data-cursor="VIEW">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" alt="Wildlife Moment" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Film / Montage</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Habitat Fragile</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Naturfilm-Serie für TV & Web</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 4 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="audio" data-cursor="LISTEN">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80" alt="Audio Studio" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Audio & Sound</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Sound of Solitude</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Field Recordings & Binaural Sound</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 5 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="film" data-cursor="VIEW">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80" alt="Landscape River" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Commercial</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Nordic Elements</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Brand Film & Visual Campaign</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2024</span>
+                        </div>
+                    </div>
+
+                    <!-- Projekt 6 -->
+                    <div class="project-card group cursor-pointer interactive-preview" data-category="photo" data-cursor="VIEW">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-brand-surface rounded-sm border border-brand-border">
+                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=80" alt="Deep Forest" class="project-img w-full h-full object-cover transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                            <span class="absolute top-4 right-4 font-mono text-[10px] px-2.5 py-1 bg-black/60 border border-white/10 text-brand-teal uppercase tracking-widest backdrop-blur-sm">Fotografie</span>
+                        </div>
+                        <div class="pt-4 flex justify-between items-baseline">
+                            <div>
+                                <h3 class="font-serif text-2xl text-white group-hover:text-brand-teal transition-colors">Ancient Canopy</h3>
+                                <p class="font-mono text-xs text-brand-muted tracking-wider mt-1">Fine Art Landscape Print Serie</p>
+                            </div>
+                            <span class="font-mono text-xs text-brand-muted">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES & EXPERTISE -->
+        <section id="services" class="py-28 px-6 sm:px-14 bg-[#111413] border-t border-brand-border">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-4">
+                        <span class="font-mono text-xs text-brand-teal uppercase tracking-[0.3em] block mb-3">Expertise & Handwerk</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif text-white leading-tight">
+                            Ganzheitliche Medienproduktion von der Konzeption bis zum Master.
+                        </h2>
+                        <p class="mt-5 text-brand-muted text-sm leading-relaxed">
+                            Als Multimedia Producer verbinde ich Film, Ton und visuelle Dramaturgie zu einer harmonischen Einheit. Jedes Bild erhält die Zeit und Ruhe, die es braucht.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Service 1 -->
+                        <div class="p-8 bg-brand-surface/60 border border-brand-border rounded-sm hover:border-brand-teal/50 transition-all duration-300">
+                            <span class="font-mono text-xs text-brand-teal">01 / CINEMATOGRAPHY</span>
+                            <h3 class="font-serif text-2xl text-white mt-3 mb-2">Film & Video Production</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                Regie, Kameraführung und szenisches Licht für Dokumentationen, Imagefilme und visuelle Brand Stories in bis zu 8K RAW.
+                            </p>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="p-8 bg-brand-surface/60 border border-brand-border rounded-sm hover:border-brand-teal/50 transition-all duration-300">
+                            <span class="font-mono text-xs text-brand-teal">02 / AUDIO POST</span>
+                            <h3 class="font-serif text-2xl text-white mt-3 mb-2">Sound Design & Scoring</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                Field Recordings in der freien Natur, binaurale Klangwelten, fesselnde Vertonung und dynamisches Audio-Mastering.
+                            </p>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="p-8 bg-brand-surface/60 border border-brand-border rounded-sm hover:border-brand-teal/50 transition-all duration-300">
+                            <span class="font-mono text-xs text-brand-teal">03 / STILL PHOTOGRAPHY</span>
+                            <h3 class="font-serif text-2xl text-white mt-3 mb-2">Fine-Art & Editorial Photo</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                Landschafts- und Tierfotografie mit Geduld und Präzision. Für Printkampagnen, Bildbände und Galeriedrucke.
+                            </p>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="p-8 bg-brand-surface/60 border border-brand-border rounded-sm hover:border-brand-teal/50 transition-all duration-300">
+                            <span class="font-mono text-xs text-brand-teal">04 / COLOR & FINISHING</span>
+                            <h3 class="font-serif text-2xl text-white mt-3 mb-2">Color Grading & Motion</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                Kinoreifer Look im DaVinci Resolve Workflow, subtile Typografie-Animationen und präzises Story-Editing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT MAURIN SECTION -->
+        <section id="about" class="py-28 px-6 sm:px-14 bg-[#0c0e0e] border-t border-brand-border relative">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Bild von Maurin / Porträt -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="aspect-[3/4] overflow-hidden rounded-sm border border-brand-border relative">
+                            <img 
+                                src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Maurin Tomaschett Portrait" 
+                                class="w-full h-full object-cover filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+                            >
+                            <!-- Eckmarkierungen auf Porträt -->
+                            <div class="absolute top-4 left-4 viewfinder-corner border-t border-l"></div>
+                            <div class="absolute bottom-4 right-4 viewfinder-corner border-b border-r"></div>
+                        </div>
+                    </div>
+
+                    <!-- Beschreibung -->
+                    <div class="lg:col-span-7 lg:pl-8">
+                        <span class="font-mono text-xs text-brand-teal uppercase tracking-[0.3em] block mb-3">Über mich</span>
+                        <h2 class="text-4xl sm:text-5xl font-serif text-white font-normal leading-tight">
+                            Maurin Tomaschett
+                        </h2>
+                        <p class="font-mono text-xs text-brand-muted uppercase tracking-[0.2em] mt-1 mb-6">
+                            Schweizer Multimedia Producer & Visual Storyteller
+                        </p>
+
+                        <div class="space-y-4 text-brand-muted font-light leading-relaxed text-base">
+                            <p>
+                                Für mich bedeutet Mediengestaltung nicht das bloße Festhalten von Momenten, sondern das geduldige Einfangen ihrer wahren Essenz. Ob in den Schweizer Bergen, in entlegener Wildnis oder im Studio &mdash; echte Geschichten entstehen dort, wo man genau hinschaut.
+                            </p>
+                            <p>
+                                Als ausgebildeter Multimedia Producer begleite ich Projekte ganzheitlich: von der strategischen Vision über die Regie und Kameraführung vor Ort bis hin zu präzisem Color Grading und emotionalem Sound Design.
+                            </p>
+                        </div>
+
+                        <!-- Technical Gear / Specs Box -->
+                        <div class="mt-8 pt-8 border-t border-brand-border grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs">
+                            <div>
+                                <span class="text-brand-teal block mb-1">CINEMA</span>
+                                <span class="text-white">RED & Sony FX Cine</span>
+                            </div>
+                            <div>
+                                <span class="text-brand-teal block mb-1">POST & AUDIO</span>
+                                <span class="text-white">DaVinci & Pro Tools</span>
+                            </div>
+                            <div>
+                                <span class="text-brand-teal block mb-1">BASIS</span>
+                                <span class="text-white">Graubünden / Zürich</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT / COMMISSION SECTION -->
+        <section id="contact" class="py-28 px-6 sm:px-14 bg-[#111413] border-t border-brand-border">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="font-mono text-xs text-brand-teal uppercase tracking-[0.3em] block mb-3">Projekt anfragen & Kooperation</span>
+                <h2 class="text-4xl sm:text-6xl font-serif text-white font-normal mb-6">
+                    Lass uns deine Vision zum Leben erwecken.
+                </h2>
+                <p class="text-brand-muted text-base max-w-xl mx-auto mb-10 font-light leading-relaxed">
+                    Planst du eine Dokumentation, einen Markenfilm oder suchst einen vielseitigen Multimedia Producer für dein nächstes Vorhaben? Schreibe mir direkt.
+                </p>
+
+                <!-- Kontaktformular -->
+                <form id="contact-form" class="text-left space-y-6 max-w-2xl mx-auto bg-brand-surface p-8 sm:p-10 rounded border border-brand-border">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block font-mono text-[11px] text-brand-muted uppercase tracking-wider mb-2">Name *</label>
+                            <input type="text" required class="w-full bg-[#0c0e0e] border border-brand-border focus:border-brand-teal text-white px-4 py-3 rounded-none outline-none font-sans transition-colors text-sm" placeholder="Dein Name">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] text-brand-muted uppercase tracking-wider mb-2">E-Mail *</label>
+                            <input type="email" required class="w-full bg-[#0c0e0e] border border-brand-border focus:border-brand-teal text-white px-4 py-3 rounded-none outline-none font-sans transition-colors text-sm" placeholder="deine@email.ch">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-mono text-[11px] text-brand-muted uppercase tracking-wider mb-2">Projektbereich</label>
+                        <select class="w-full bg-[#0c0e0e] border border-brand-border focus:border-brand-teal text-white px-4 py-3 rounded-none outline-none font-sans transition-colors text-sm">
+                            <option>Filmproduktion & Regie</option>
+                            <option>Editorial- & Naturfotografie</option>
+                            <option>Sound Design & Audiopost</option>
+                            <option>Vollumfängliche Multimedia-Produktion</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-mono text-[11px] text-brand-muted uppercase tracking-wider mb-2">Nachricht *</label>
+                        <textarea rows="4" required class="w-full bg-[#0c0e0e] border border-brand-border focus:border-brand-teal text-white px-4 py-3 rounded-none outline-none font-sans transition-colors text-sm resize-none" placeholder="Erzähle mir von deinem Projekt, Zeitraum und deinen Vorstellungen..."></textarea>
+                    </div>
+
+                    <!-- Feedback Box anstelle von alert() -->
+                    <div id="form-feedback" class="hidden p-4 rounded bg-brand-teal/10 border border-brand-teal text-brand-teal text-xs font-mono">
+                        Vielen Dank! Deine Nachricht wurde vorbereitet. Ich melde mich in Kürze bei dir.
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-brand-teal hover:bg-brand-tealHover text-black font-mono text-xs uppercase tracking-[0.25em] font-semibold transition-all duration-200">
+                        Nachricht absenden
+                    </button>
+                </form>
+
+                <div class="mt-12 flex justify-center items-center space-x-8 font-mono text-xs text-brand-muted">
+                    <a href="mailto:hallo@maurintomaschett.ch" class="hover:text-brand-teal transition-colors">hallo@maurintomaschett.ch</a>
+                    <span>•</span>
+                    <span>Chur &amp; Zürich, Schweiz</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-6 sm:px-14 border-t border-brand-border bg-[#0a0c0b] text-brand-muted">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4">
+                <span class="font-serif text-lg text-white">Maurin Tomaschett</span>
+                <span class="hidden sm:inline text-white/20">|</span>
+                <span class="font-mono text-xs">© 2026 Alle Rechte vorbehalten.</span>
+            </div>
+
+            <div class="flex items-center space-x-6 text-sm">
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="fa-brands fa-vimeo-v"></i></a>
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION LOGIC (Custom Cursor, Filter, Smooth Scroll) -->
+    <script>
+        // --- 1. Custom Smooth Cursor Animation ---
+        const dot = document.getElementById('custom-cursor-dot');
+        const follower = document.getElementById('custom-cursor-follower');
+        const cursorText = document.getElementById('cursor-text');
+
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Punkt folgt sofort
+            if (dot) {
+                dot.style.left = `${mouseX}px`;
+                dot.style.top = `${mouseY}px`;
+            }
+        });
+
+        // Weiche Dämpfung (Lerp) für den Cursor-Ring
+        function animateCursor() {
+            followerX += (mouseX - followerX) * 0.15;
+            followerY += (mouseY - followerY) * 0.15;
+
+            if (follower) {
+                follower.style.left = `${followerX}px`;
+                follower.style.top = `${followerY}px`;
+            }
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Interaktives Cursor-Verhalten bei Links & Buttons
+        const interactiveElements = document.querySelectorAll('a, button, select, input, textarea');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                follower.style.width = '56px';
+                follower.style.height = '56px';
+                follower.style.borderColor = 'rgba(62, 184, 191, 0.9)';
+                follower.style.backgroundColor = 'rgba(62, 184, 191, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                follower.style.width = '40px';
+                follower.style.height = '40px';
+                follower.style.borderColor = 'rgba(62, 184, 191, 0.6)';
+                follower.style.backgroundColor = 'transparent';
+                cursorText.style.opacity = '0';
+                cursorText.innerText = '';
+            });
+        });
+
+        // Hover für Medien-Cards mit Text (VIEW, PLAY, LISTEN)
+        const previewCards = document.querySelectorAll('.interactive-preview');
+        previewCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const text = card.getAttribute('data-cursor') || 'VIEW';
+                follower.style.width = '70px';
+                follower.style.height = '70px';
+                follower.style.backgroundColor = '#3eb8bf';
+                follower.style.borderColor = '#3eb8bf';
+                cursorText.innerText = text;
+                cursorText.style.opacity = '1';
+                dot.style.opacity = '0';
+            });
+            card.addEventListener('mouseleave', () => {
+                follower.style.width = '40px';
+                follower.style.height = '40px';
+                follower.style.backgroundColor = 'transparent';
+                follower.style.borderColor = 'rgba(62, 184, 191, 0.6)';
+                cursorText.style.opacity = '0';
+                cursorText.innerText = '';
+                dot.style.opacity = '1';
+            });
+        });
+
+        // --- 2. Portfolio Filter Funktion ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Aktiven Button hervorheben
+                filterBtns.forEach(b => {
+                    b.classList.remove('border-brand-teal', 'bg-brand-teal/10', 'text-brand-teal');
+                    b.classList.add('border-brand-border', 'text-brand-muted');
+                });
+                btn.classList.add('border-brand-teal', 'bg-brand-teal/10', 'text-brand-teal');
+                btn.classList.remove('border-brand-border', 'text-brand-muted');
+
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- 3. Mobile Navigation Toggle ---
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileClose = document.getElementById('mobile-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+
+            const closeMenu = () => {
+                mobileMenu.classList.add('translate-x-full');
+            };
+
+            if (mobileClose) mobileClose.addEventListener('click', closeMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+        }
+
+        // --- 4. Subtiles Parallax-Verhalten für das Hero-Bild ---
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const heroBg = document.getElementById('hero-bg-img');
+            if (heroBg && scrollY < window.innerHeight) {
+                heroBg.style.transform = `scale(1.05) translateY(${scrollY * 0.25}px)`;
+            }
+        });
+
+        // --- 5. Kontaktformular Validierung & Feedback ---
+        const form = document.getElementById('contact-form');
+        const feedback = document.getElementById('form-feedback');
+
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                feedback.classList.remove('hidden');
+                form.reset();
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                }, 6000);
+            });
+        }
+    </script>
 </body>
 </html>

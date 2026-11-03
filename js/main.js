@@ -4,7 +4,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initCursor();
-  initHeroScroll();
+  initHeroDots();
   initMobileNav();
   initActiveNav();
   initFilter();
@@ -55,107 +55,145 @@ function initCursor() {
   document.addEventListener("mouseenter", () => cursor.classList.remove("is-hidden"));
 }
 
-/* ---------- Hero: Name scrollt hinter das Portrait ----------
-   Start:  Name gross, zweizeilig, über dem Gesicht (vor dem Bild)
-   Ende:   Name oben, hinter dem Bild (Layout aus dem CSS)
-   Der Name existiert zweimal: hinten (z1) und vorne (z3).
-   Die vordere Kopie blendet beim Scrollen aus.               */
-const HERO = {
-  maxScale: 1.6,   // wie viel grösser der Name am Anfang ist (max.)
-  faceY: 0.38,     // Gesichtsmitte in % der Bildhöhe
-  fadeFrom: 0.3,   // ab hier blendet die vordere Kopie aus (0–1)
-  fadeTo: 0.8,     // hier ist sie ganz weg
-  holdEnd: 0.85,   // ab hier steht der Endzustand, bevor weitergescrollt wird
+/* ---------- Hero: rote Punkte im schwarzen Bereich ----------
+   Alle 4 s erscheint ein Punkt, bleibt 2 s und verschwindet.
+   Klick auf einen Punkt → farbige Wellen um den Klickpunkt.   */
+const DOTS = {
+  interval: 4000,   // ms zwischen zwei Punkten
+  lifetime: 2000,   // ms, wie lange ein Punkt sichtbar bleibt
+  margin: 40,       // px Abstand zu Rand, Name und Portrait
+  rippleColors: ["#ff2b2b", "#ff7a2b", "#ff2b8a", "#ffffff"],
 };
 
-function initHeroScroll() {
+function initHeroDots() {
   const hero = document.querySelector(".hero");
-  const sticky = hero?.querySelector(".hero__sticky");
-  const back = hero?.querySelector(".hero__name");
+  const layer = hero?.querySelector(".hero__dots");
   const img = hero?.querySelector(".hero__image img");
-  if (!hero || !sticky || !back || !img) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const words = hero ? [...hero.querySelectorAll(".hero__name span")] : [];
+  if (!hero || !layer || !img) return;
 
-  // vordere Kopie erzeugen
-  const front = back.cloneNode(true);
-  front.classList.add("hero__name--front");
-  front.setAttribute("aria-hidden", "true");
-  sticky.appendChild(front);
+  const alpha = createAlphaSampler(img);
+  let timer = null;
 
-  const backWords = [...back.children];
-  const frontWords = [...front.children];
-  let geo = null;
+  // Liegt der Punkt im schwarzen Bereich?
+  function isFree(x, y, box) {
+    const m = DOTS.margin;
 
-  const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    // nicht auf dem Namen
+    for (const word of words) {
+      const r = word.getBoundingClientRect();
+      if (x > r.left - box.left - m && x < r.right - box.left + m &&
+          y > r.top - box.top - m && y < r.bottom - box.top + m) return false;
+    }
 
-  // Endpositionen messen und Startpositionen berechnen
-  function measure() {
-    backWords.forEach((w) => (w.style.transform = "none"));
+    // nicht auf dem Portrait (Punkt + Umgebung prüfen)
+    const ir = img.getBoundingClientRect();
+    const offsets = [[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]];
+    return offsets.every(([ox, oy]) => {
+      const px = (x + ox - (ir.left - box.left)) / ir.width;
+      const py = (y + oy - (ir.top - box.top)) / ir.height;
+      return alpha(px, py) < 0.1;
+    });
+  }
 
-    const box = sticky.getBoundingClientRect();
-    const words = backWords.map((w) => w.getBoundingClientRect());
-    const imgRect = img.getBoundingClientRect();
-    const gutter = parseFloat(getComputedStyle(back).paddingLeft) || 0;
+  function findSpot() {
+    const box = hero.getBoundingClientRect();
+    const minY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
+    for (let i = 0; i < 40; i++) {
+      const x = DOTS.margin + Math.random() * (box.width - 2 * DOTS.margin);
+      const y = minY + Math.random() * (box.height - minY - DOTS.margin);
+      if (isFree(x, y, box)) return { x, y };
+    }
+    return null;
+  }
 
-    const maxWidth = Math.max(...words.map((r) => r.width));
-    const scale = Math.min(HERO.maxScale, (box.width - 2 * gutter) / maxWidth);
-    const totalHeight = words.reduce((sum, r) => sum + r.height * scale, 0);
+  function spawnDot() {
+    const spot = findSpot();
+    if (!spot) return;
 
-    const faceY = imgRect.top - box.top + imgRect.height * HERO.faceY;
-    let y = faceY - totalHeight / 2;
+    const dot = document.createElement("button");
+    dot.className = "dot";
+    dot.type = "button";
+    dot.tabIndex = -1;
+    dot.style.left = `${spot.x}px`;
+    dot.style.top = `${spot.y}px`;
+    layer.appendChild(dot);
 
-    geo = {
-      scale,
-      words: words.map((r) => {
-        const h = r.height * scale;
-        const startX = box.width / 2;
-        const startY = y + h / 2;
-        y += h;
-        return {
-          dx: startX - (r.left - box.left + r.width / 2),
-          dy: startY - (r.top - box.top + r.height / 2),
-        };
-      }),
+    const remove = () => {
+      dot.classList.add("is-leaving");
+      dot.addEventListener("animationend", () => dot.remove(), { once: true });
     };
+    const lifeTimer = setTimeout(remove, DOTS.lifetime);
+
+    dot.addEventListener("click", (e) => {
+      clearTimeout(lifeTimer);
+      const box = hero.getBoundingClientRect();
+      spawnRipples(e.clientX - box.left, e.clientY - box.top);
+      dot.remove();
+    });
   }
 
-  function update() {
-    if (!geo) return;
-    const scrollable = hero.offsetHeight - sticky.offsetHeight;
-    const progress = clamp(-hero.getBoundingClientRect().top / scrollable);
-    const t = clamp(progress / HERO.holdEnd);
-    const k = 1 - easeInOut(t); // 1 = Start, 0 = Ende
-
-    geo.words.forEach(({ dx, dy }, i) => {
-      const transform = `translate(${dx * k}px, ${dy * k}px) scale(${1 + (geo.scale - 1) * k})`;
-      backWords[i].style.transform = transform;
-      frontWords[i].style.transform = transform;
+  function spawnRipples(x, y) {
+    DOTS.rippleColors.forEach((color, i) => {
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripple.style.setProperty("--ripple-color", color);
+      ripple.style.animationDelay = `${i * 120}ms`;
+      layer.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
     });
-
-    front.style.opacity = 1 - clamp((t - HERO.fadeFrom) / (HERO.fadeTo - HERO.fadeFrom));
   }
 
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      update();
-      ticking = false;
-    });
-  };
+  // nur laufen lassen, wenn der Hero sichtbar ist
+  new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    timer = null;
+    if (entry.isIntersecting) {
+      spawnDot();
+      timer = setInterval(spawnDot, DOTS.interval);
+    }
+  }).observe(hero);
+}
 
-  const refresh = () => {
-    measure();
-    update();
-  };
+/* Liefert die Deckkraft des Portraits an einer Stelle (0–1).
+   Lokal (file://) blockiert der Browser das Auslesen von Pixeln –
+   dann wird eine grobe Form der Person als Ersatz verwendet. */
+function createAlphaSampler(img) {
+  let data = null;
+  let w = 0;
+  let h = 0;
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", refresh);
-  if (img.complete) refresh();
-  else img.addEventListener("load", refresh);
-  document.fonts?.ready.then(refresh);
+  const load = () => {
+    try {
+      w = 200;
+      h = Math.round((200 * img.naturalHeight) / img.naturalWidth);
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      data = ctx.getImageData(0, 0, w, h).data;
+    } catch {
+      data = null;
+    }
+  };
+  if (img.complete) load();
+  else img.addEventListener("load", load);
+
+  return (px, py) => {
+    if (px < 0 || px > 1 || py < 0 || py > 1) return 0;
+    if (data) {
+      const x = Math.min(w - 1, Math.floor(px * w));
+      const y = Math.min(h - 1, Math.floor(py * h));
+      return data[(y * w + x) * 4 + 3] / 255;
+    }
+    // Ersatz: Kopf + Oberkörper
+    const head = px > 0.28 && px < 0.66 && py < 0.58;
+    const body = px > 0.12 && px < 0.99 && py > 0.5;
+    return head || body ? 1 : 0;
+  };
 }
 
 /* ---------- Mobile Menü ---------- */

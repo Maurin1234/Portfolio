@@ -37,21 +37,20 @@
 
   <main>
     <!-- ===== STARTSEITE / HERO ===== -->
-    <!-- Hero ist höher als der Bildschirm; .hero__sticky bleibt stehen,
-         während der Name per Scroll animiert wird (siehe initHeroScroll in main.js) -->
     <section class="hero" id="start">
-      <div class="hero__sticky">
-        <h1 class="hero__name">
-          <span class="hero__first">Maurin</span>
-          <span class="hero__last">Tomaschett</span>
-        </h1>
+      <h1 class="hero__name">
+        <span class="hero__first">Maurin</span>
+        <span class="hero__last">Tomaschett</span>
+      </h1>
 
-        <div class="hero__image">
-          <img src="assets/img/portrait.png" alt="Portrait von Maurin Tomaschett">
-        </div>
-
-        <a href="#ueber-mich" class="hero__scroll" aria-label="Nach unten scrollen">Scroll ↓</a>
+      <div class="hero__image">
+        <img src="assets/img/portrait.png" alt="Portrait von Maurin Tomaschett">
       </div>
+
+      <!-- Rote Punkte & Wellen (von main.js befüllt) -->
+      <div class="hero__dots" aria-hidden="true"></div>
+
+      <a href="#ueber-mich" class="hero__scroll" aria-label="Nach unten scrollen">Scroll ↓</a>
     </section>
 
     <!-- ===== ÜBER MICH ===== -->

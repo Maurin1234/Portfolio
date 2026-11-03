@@ -241,29 +241,18 @@ ul {
 /* =========================================================
    5. Hero / Startseite
    ========================================================= */
-/* Höhe bestimmt die Scroll-Länge der Animation (250svh = 1.5 Bildschirme) */
 .hero {
   position: relative;
-  height: 250vh;
-  height: 250svh;
-}
-
-.hero__sticky {
-  position: sticky;
-  top: 0;
   height: 100vh;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
 }
 
-/* Endzustand: Name oben, Portrait überlappt ihn leicht.
-   Den Startzustand (gross, vor dem Gesicht) berechnet main.js. */
+/* Name oben – das Portrait berührt ihn nur ganz leicht */
 .hero__name {
   position: relative;
   z-index: 1;
-  opacity: 0;
-  animation: fade 1.2s var(--ease) forwards;
   padding: calc(var(--header-h) + 2vh) var(--gutter) 0;
   display: flex;
   justify-content: center;
@@ -278,18 +267,16 @@ ul {
   white-space: nowrap;
 }
 
-/* Kopie des Namens VOR dem Portrait (von main.js erzeugt) */
-.hero__name--front {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
 .hero__first,
 .hero__last {
   display: block;
-  will-change: transform;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: rise 1.2s var(--ease) forwards;
+}
+
+.hero__last {
+  animation-delay: 0.15s;
 }
 
 /* Vorname nur als Outline */
@@ -310,9 +297,10 @@ ul {
   pointer-events: none;
 }
 
-/* Höhe = Bildschirm minus Header minus Name, plus kleine Überlappung */
+/* Höhe = Bildschirm minus Header minus Name.
+   Faktor näher bei 1 = weniger Überlappung, kleiner = Kopf ragt mehr in den Namen */
 .hero__image img {
-  height: calc(100svh - var(--header-h) - 2vh - 0.65 * var(--name-size));
+  height: calc(100svh - var(--header-h) - 2vh - 0.9 * var(--name-size));
   min-height: 380px;
   width: auto;
   max-width: none;
@@ -332,6 +320,69 @@ ul {
 
 .hero__scroll:hover {
   color: var(--accent);
+}
+
+/* ---------- Rote Punkte & Wellen ---------- */
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(255, 43, 43, 0.7);
+  pointer-events: auto;
+  animation: dot-in 0.4s var(--ease) both, dot-pulse 1.2s ease-in-out 0.4s infinite;
+}
+
+/* Grössere unsichtbare Klickfläche */
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+.dot.is-leaving {
+  animation: dot-out 0.35s var(--ease) forwards;
+}
+
+.ripple {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  border: 2px solid var(--ripple-color, var(--accent));
+  pointer-events: none;
+  animation: ripple 1.2s var(--ease) forwards;
+}
+
+@keyframes dot-in {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes dot-out {
+  to { transform: scale(0); opacity: 0; }
+}
+
+@keyframes dot-pulse {
+  50% { transform: scale(1.25); }
+}
+
+@keyframes ripple {
+  from { transform: scale(0.5); opacity: 1; }
+  to   { transform: scale(14); opacity: 0; border-width: 0.5px; }
 }
 
 /* =========================================================
@@ -523,14 +574,14 @@ ul {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__name, .hero__image, .reveal {
+  .hero__first, .hero__last, .hero__image, .reveal {
     animation: none;
     opacity: 1;
     transform: none;
     transition: none;
   }
   .hero__image { transform: translateX(-50%); }
-  .hero { height: auto; } /* keine Scroll-Animation */
+  .dot { animation: none; }
 }
 
 /* =========================================================

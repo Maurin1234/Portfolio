@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonstige Schnappschüsse — Maurin Tomaschett</title>
+  <meta name="description" content="Sonstige Schnappschüsse – Fotografie von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Fotografie</p>
+      <h1 class="project__title">Sonstige Schnappschüsse</h1>
+    </section>
+
+    <!-- ===== BILDER =====
+         Reihen-Layout: 2 Bilder pro Reihe, gleich hoch, volle Breite.
+         --r = Breite / Höhe des Bildes. Ein einzelnes Bild am Schluss geht über die volle Breite. -->
+    <section class="series series--rows">
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.462">
+          <img src="../assets/img/projekte/schnappschuesse/01.jpg" alt="Rotkehlchen auf einem Holzbrett vor schwarzem Hintergrund" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schnappschuesse/02.jpg" alt="Roter Lichtpunkt hinter einem Metallgitter" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schnappschuesse/03.jpg" alt="Kleiber an einem Baumstamm" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schnappschuesse/04.jpg" alt="Axt in einem Hackklotz vor gestapeltem Brennholz" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schnappschuesse/05.jpg" alt="Schlüsselbund auf dem Boden vor den Scheinwerfern eines Autos in der Nacht" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 0.667">
+          <img src="../assets/img/projekte/schnappschuesse/07.jpg" alt="Hängende Espressokannen, aus denen Lichtstreifen fliessen" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schnappschuesse/06.jpg" alt="Kleiber im Flug zwischen verschneiten Ästen" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <nav class="project-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

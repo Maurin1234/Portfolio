@@ -241,18 +241,29 @@ ul {
 /* =========================================================
    5. Hero / Startseite
    ========================================================= */
+/* Höhe bestimmt die Scroll-Länge der Animation (250svh = 1.5 Bildschirme) */
 .hero {
   position: relative;
+  height: 250vh;
+  height: 250svh;
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
   height: 100vh;
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
 }
 
-/* Name oben – das Portrait überlappt ihn nur leicht */
+/* Endzustand: Name oben, Portrait überlappt ihn leicht.
+   Den Startzustand (gross, vor dem Gesicht) berechnet main.js. */
 .hero__name {
   position: relative;
   z-index: 1;
+  opacity: 0;
+  animation: fade 1.2s var(--ease) forwards;
   padding: calc(var(--header-h) + 2vh) var(--gutter) 0;
   display: flex;
   justify-content: center;
@@ -267,22 +278,24 @@ ul {
   white-space: nowrap;
 }
 
+/* Kopie des Namens VOR dem Portrait (von main.js erzeugt) */
+.hero__name--front {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
 .hero__first,
 .hero__last {
   display: block;
-  opacity: 0;
-  transform: translateY(40px);
-  animation: rise 1.2s var(--ease) forwards;
+  will-change: transform;
 }
 
 /* Vorname nur als Outline */
 .hero__first {
   color: transparent;
   -webkit-text-stroke: 2px var(--text);
-}
-
-.hero__last {
-  animation-delay: 0.15s;
 }
 
 /* Freigestelltes Portrait, unten verankert, vor dem Namen */
@@ -510,13 +523,14 @@ ul {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__first, .hero__last, .hero__image, .reveal {
+  .hero__name, .hero__image, .reveal {
     animation: none;
     opacity: 1;
     transform: none;
     transition: none;
   }
   .hero__image { transform: translateX(-50%); }
+  .hero { height: auto; } /* keine Scroll-Animation */
 }
 
 /* =========================================================
@@ -524,7 +538,7 @@ ul {
    ========================================================= */
 @media (max-width: 768px) {
   :root {
-    --name-size: clamp(2.6rem, 15vw, 5rem);
+    --name-size: clamp(2.4rem, 12vw, 5rem);
   }
 
   /* Vorname & Nachname untereinander */

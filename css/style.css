@@ -168,6 +168,29 @@ ul {
   z-index: 100;
 }
 
+/* Dunkler, transparenter Hintergrund mit weicher Kante nach unten,
+   damit das Menü auch über hellen Fotos lesbar bleibt.
+   Farbe folgt --bg (z.B. orange bei Katerzmorga). */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(var(--header-h) + 48px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 75%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 45%, transparent) 55%,
+    transparent 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* Unschärfe läuft ebenfalls weich aus */
+  mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
+}
+
 .header__logo {
   font-family: var(--font-display);
   font-weight: 900;

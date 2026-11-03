@@ -585,6 +585,11 @@ ul {
   padding: 0 var(--gutter) clamp(60px, 8vw, 100px);
 }
 
+/* Abstand, wenn der Zurück-Link direkt auf einen Projekt-Block folgt */
+.project-block + .project-nav {
+  padding-top: clamp(60px, 8vw, 110px);
+}
+
 /* Bildserie: bearbeitet, RAW liegt darüber und wird bei Hover sichtbar */
 .series {
   display: grid;

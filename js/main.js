@@ -5,6 +5,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   initCursor();
   initHeroDots();
+  initNameHover();
   initMobileNav();
   initActiveNav();
   initFilter();
@@ -62,7 +63,9 @@ const DOTS = {
   interval: 4000,   // ms zwischen zwei Punkten
   lifetime: 2000,   // ms, wie lange ein Punkt sichtbar bleibt
   margin: 40,       // px Abstand zu Rand, Name und Portrait
-  rippleColors: ["#ff2b2b", "#ff7a2b", "#ff2b8a", "#ffffff"],
+  rippleCount: 4,   // Anzahl Wellen pro Klick
+  rippleDelay: 220, // ms zwischen den Wellen
+  rippleSpeed: 900, // px pro Sekunde, mit der sich eine Welle ausbreitet
 };
 
 function initHeroDots() {
@@ -133,17 +136,39 @@ function initHeroDots() {
     });
   }
 
+  // Klecksförmige Wellen, die bis über den Bildschirmrand hinauslaufen
   function spawnRipples(x, y) {
-    DOTS.rippleColors.forEach((color, i) => {
+    const box = hero.getBoundingClientRect();
+    // weiteste Ecke + Reserve, damit der Klecks ganz aus dem Bild läuft
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) * 1.4;
+    const size = reach * 2;
+    const duration = (reach / DOTS.rippleSpeed) * 1000;
+
+    for (let i = 0; i < DOTS.rippleCount; i++) {
       const ripple = document.createElement("span");
       ripple.className = "ripple";
       ripple.style.left = `${x}px`;
       ripple.style.top = `${y}px`;
-      ripple.style.setProperty("--ripple-color", color);
-      ripple.style.animationDelay = `${i * 120}ms`;
       layer.appendChild(ripple);
-      ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
-    });
+
+      const rotate = Math.random() * 360;
+      const animation = ripple.animate(
+        [
+          { width: "20px", height: "20px", borderRadius: randomBlob(), rotate: `${rotate}deg` },
+          { borderRadius: randomBlob(), offset: 0.35 },
+          { borderRadius: randomBlob(), offset: 0.7 },
+          { width: `${size}px`, height: `${size}px`, borderRadius: randomBlob(), rotate: `${rotate + 40}deg` },
+        ],
+        { duration, delay: i * DOTS.rippleDelay, easing: "cubic-bezier(0.3, 0, 0.7, 1)", fill: "both" }
+      );
+      animation.onfinish = () => ripple.remove();
+    }
+  }
+
+  // Zufällige, unregelmässige Klecksform per border-radius
+  function randomBlob() {
+    const r = () => `${30 + Math.round(Math.random() * 40)}%`;
+    return `${r()} ${r()} ${r()} ${r()} / ${r()} ${r()} ${r()} ${r()}`;
   }
 
   // nur laufen lassen, wenn der Hero sichtbar ist
@@ -155,6 +180,45 @@ function initHeroDots() {
       timer = setInterval(spawnDot, DOTS.interval);
     }
   }).observe(hero);
+}
+
+/* ---------- Hero: Name bei Hover in den Vordergrund ----------
+   Eine Kopie des Namens liegt vor dem Portrait und wird ab der
+   Cursor-Position kreisförmig auf- bzw. wieder zugedeckt.      */
+function initNameHover() {
+  const hero = document.querySelector(".hero");
+  const back = hero?.querySelector(".hero__name");
+  if (!hero || !back) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const front = back.cloneNode(true);
+  front.classList.add("hero__name--front");
+  front.setAttribute("aria-hidden", "true");
+  back.after(front);
+
+  const words = [...back.children];
+  let active = false;
+
+  hero.addEventListener("mousemove", (e) => {
+    const over = words.some((word) => {
+      const r = word.getBoundingClientRect();
+      return e.clientX >= r.left && e.clientX <= r.right &&
+             e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+    if (over === active) return;
+    active = over;
+
+    // Kreis startet / endet dort, wo der Cursor den Namen betritt / verlässt
+    const r = front.getBoundingClientRect();
+    front.style.setProperty("--x", `${e.clientX - r.left}px`);
+    front.style.setProperty("--y", `${e.clientY - r.top}px`);
+    front.classList.toggle("is-active", active);
+  });
+
+  hero.addEventListener("mouseleave", () => {
+    active = false;
+    front.classList.remove("is-active");
+  });
 }
 
 /* Liefert die Deckkraft des Portraits an einer Stelle (0–1).

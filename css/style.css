@@ -279,6 +279,21 @@ ul {
   animation-delay: 0.15s;
 }
 
+/* Kopie des Namens VOR dem Portrait (von main.js erzeugt).
+   Bei Hover wird sie kreisförmig ab dem Cursor aufgedeckt. */
+.hero__name--front {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  pointer-events: none;
+  clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.8s var(--ease);
+}
+
+.hero__name--front.is-active {
+  clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
+}
+
 /* Vorname nur als Outline */
 .hero__first {
   color: transparent;
@@ -356,15 +371,14 @@ ul {
   animation: dot-out 0.35s var(--ease) forwards;
 }
 
+/* Klecks-Welle: Grösse & Form animiert main.js (Web Animations API) */
 .ripple {
   position: absolute;
   width: 20px;
   height: 20px;
-  margin: -10px 0 0 -10px;
-  border-radius: 50%;
-  border: 2px solid var(--ripple-color, var(--accent));
+  border: 2px solid var(--accent);
   pointer-events: none;
-  animation: ripple 1.2s var(--ease) forwards;
+  translate: -50% -50%;
 }
 
 @keyframes dot-in {
@@ -378,11 +392,6 @@ ul {
 
 @keyframes dot-pulse {
   50% { transform: scale(1.25); }
-}
-
-@keyframes ripple {
-  from { transform: scale(0.5); opacity: 1; }
-  to   { transform: scale(14); opacity: 0; border-width: 0.5px; }
 }
 
 /* =========================================================

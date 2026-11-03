@@ -701,6 +701,140 @@ ul {
   }
 }
 
+/* ---------- Projektseite: Bausteine ---------- */
+.project-image {
+  padding: 0 var(--gutter);
+}
+
+.project-image img {
+  width: 100%;
+}
+
+.project-block {
+  padding: clamp(60px, 8vw, 110px) var(--gutter) 0;
+}
+
+.project-block__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+/* YouTube-Einbettungen */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.videos:has(.video) {
+  margin-bottom: 2rem;
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Runder Link-Button */
+.pill {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.pill:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Social-Media-Liste */
+.socials {
+  border-top: 1px solid var(--line);
+}
+
+.socials a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding 0.4s var(--ease);
+}
+
+.socials a:hover {
+  padding-left: 1rem;
+}
+
+.socials__platform {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.socials__handle {
+  color: var(--muted);
+}
+
+/* Award: Bild + Text nebeneinander */
+.award {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: center;
+}
+
+.award__text p:last-child {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+@media (max-width: 768px) {
+  .award {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Farbthema Katerzmorga (orange) ---------- */
+.theme-katerzmorga {
+  --bg: #d99b63;
+  --text: #3a2416;
+  --muted: rgba(58, 36, 22, 0.75);
+  --line: rgba(58, 36, 22, 0.25);
+  --accent: #3a2416;
+}
+
+/* Farbübergang beim Klick auf ein Projekt (main.js) */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  clip-path: circle(0px at var(--x) var(--y));
+  transition: clip-path 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.page-transition.is-active {
+  clip-path: circle(150vmax at var(--x) var(--y));
+}
+
 /* Kontakt */
 .contact {
   display: grid;

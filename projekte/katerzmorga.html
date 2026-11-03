@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katerzmorga — Maurin Tomaschett</title>
+  <meta name="description" content="Katerzmorga – eine Satiresendung in drei Staffeln auf YouTube, Instagram und TikTok. Gewinner des Publikumspreises an den Multimedia Awards.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- theme-katerzmorga: orange Seitenfarbe (siehe style.css) -->
+<body class="theme-katerzmorga">
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Satire</p>
+      <h1 class="project__title">Katerzmorga</h1>
+      <p class="project__text">
+        Im Studium haben ein paar Freunde und ich die Satiresendung «Katerzmorga» entworfen.
+        Insgesamt haben wir drei Staffeln produziert. Ein Herzensprojekt, bei dem ich viel über
+        Storytelling, den Vertrieb über Social Media und die Produktionsseite lernen konnte.
+      </p>
+    </section>
+
+    <figure class="project-image">
+      <img src="../assets/img/projekte/katerzmorga/titelbild.jpg" alt="Retro-Fernseher mit dem Schriftzug «Katerzmorga» auf orangem Hintergrund">
+    </figure>
+
+    <!-- ===== VIDEOS ===== -->
+    <section class="project-block">
+      <h2 class="project-block__title">Videos</h2>
+
+      <!-- Video einbetten: Block kopieren und VIDEO-ID ersetzen
+           (die ID ist der Teil nach "watch?v=" im YouTube-Link) -->
+      <div class="videos">
+        <!--
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/VIDEO-ID"
+                  title="Katerzmorga – Staffel 1" loading="lazy"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        -->
+      </div>
+
+      <a href="https://www.youtube.com/@Katerzmorga" target="_blank" rel="noopener" class="pill">
+        Alle Folgen auf YouTube ↗
+      </a>
+    </section>
+
+    <!-- ===== SOCIAL MEDIA ===== -->
+    <section class="project-block">
+      <h2 class="project-block__title">Social Media</h2>
+      <ul class="socials">
+        <li>
+          <a href="https://www.youtube.com/@Katerzmorga" target="_blank" rel="noopener">
+            <span class="socials__platform">YouTube</span>
+            <span class="socials__handle">@Katerzmorga ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/katerzmorga/" target="_blank" rel="noopener">
+            <span class="socials__platform">Instagram</span>
+            <span class="socials__handle">@katerzmorga ↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@katerzmorga" target="_blank" rel="noopener">
+            <span class="socials__platform">TikTok</span>
+            <span class="socials__handle">@katerzmorga ↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== AWARDS ===== -->
+    <section class="project-block award">
+      <figure class="award__image">
+        <img src="../assets/img/projekte/katerzmorga/multimedia-awards.jpg" alt="Das Katerzmorga-Team mit dem Check für den Publikumspreis an den Multimedia Awards" loading="lazy">
+      </figure>
+      <div class="award__text">
+        <p class="project__category">Multimedia Awards</p>
+        <h2 class="project-block__title">Publikumspreis</h2>
+        <p>
+          Ein besonderes Highlight waren die Multimedia Awards: Mit «Katerzmorga» konnten wir
+          den Publikumspreis gewinnen.
+        </p>
+      </div>
+    </section>
+
+    <nav class="project-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

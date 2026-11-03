@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initActiveNav();
   initFilter();
   initSeries();
+  initPageTransition();
   initReveal();
   setYear();
 });
@@ -372,6 +373,41 @@ function initSeries() {
   if (window.matchMedia("(hover: hover)").matches) return; // Maus: CSS-Hover reicht
   document.querySelectorAll(".series__item").forEach((item) => {
     item.addEventListener("click", () => item.classList.toggle("is-raw"));
+  });
+}
+
+/* ---------- Farbübergang beim Öffnen eines Projekts ----------
+   Links mit data-transition-color: die Farbe breitet sich ab dem
+   Klickpunkt über die ganze Seite aus, danach öffnet das Projekt. */
+function initPageTransition() {
+  const links = document.querySelectorAll("a[data-transition-color]");
+  if (!links.length) return;
+
+  const overlay = document.createElement("div");
+  overlay.className = "page-transition";
+  document.body.appendChild(overlay);
+
+  const DURATION = 700; // ms, passend zur CSS-Transition
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  links.forEach((link) => {
+    link.addEventListener("click", (e) => {
+      // Neuer Tab (Cmd/Ctrl-Klick) → normal öffnen
+      if (reduced || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+
+      overlay.style.background = link.dataset.transitionColor;
+      overlay.style.setProperty("--x", `${e.clientX}px`);
+      overlay.style.setProperty("--y", `${e.clientY}px`);
+      requestAnimationFrame(() => overlay.classList.add("is-active"));
+
+      setTimeout(() => (window.location.href = link.href), DURATION);
+    });
+  });
+
+  // Zurück-Button: Seite kommt aus dem Cache → Overlay wieder entfernen
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) overlay.classList.remove("is-active");
   });
 }
 

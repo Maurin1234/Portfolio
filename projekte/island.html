@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Island — Maurin Tomaschett</title>
+  <meta name="description" content="Island – zwei Wochen rund um die Insel: surreale Landschaften und Tiere. Fotografie von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Fotografie</p>
+      <h1 class="project__title">Island</h1>
+      <p class="project__text">
+        Kein Land hat mich so beeindruckt wie Island. Mit meiner Freundin durfte ich 2 Wochen
+        um die Insel fahren, und surreale Landschaften und Tiere fotografieren.
+      </p>
+    </section>
+
+    <!-- ===== BILDER ===== (erstes Bild über die volle Breite) -->
+    <section class="series series--plain">
+      <figure class="series__item series__item--wide">
+        <img src="../assets/img/projekte/island/01.jpg" alt="Wasserfall stürzt neben moosbewachsenen Felsen herab" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/02.jpg" alt="Breiter Wasserfall zwischen grünen Felswänden" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/03.jpg" alt="Spitzer Berg über kleinen Wasserfällen im Abendlicht" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/04.jpg" alt="Papageitaucher im hohen Gras" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/05.jpg" alt="Papageitaucher auf einer grünen Klippe über dem Meer" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/06.jpg" alt="Zerklüftete Gletscheroberfläche" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/07.jpg" alt="Walknochen am schwarzen Sandstrand vor zackigen Bergen" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/08.jpg" alt="Drei Islandpferde grasen vor einem wolkenverhangenen Berg" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/09.jpg" alt="Rotes Haus unter einem rötlichen Berg" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/10.jpg" alt="Drei Schafe von hinten auf einem Hügel" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/island/11.jpg" alt="Wasser fliesst stufenförmig über Felsen" loading="lazy">
+      </figure>
+    </section>
+
+    <nav class="project-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

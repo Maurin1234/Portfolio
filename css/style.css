@@ -639,9 +639,28 @@ ul {
   transform: none;
 }
 
+/* Serie ohne RAW-Effekt: sanfter Zoom bei Hover */
+.series--plain .series__item img {
+  transition: transform 0.8s var(--ease);
+}
+
+.series--plain .series__item:hover img {
+  transform: scale(1.03);
+}
+
+/* Bild über die volle Breite */
+.series__item--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 21 / 9;
+}
+
 @media (max-width: 768px) {
   .series {
     grid-template-columns: 1fr;
+  }
+
+  .series__item--wide {
+    aspect-ratio: 3 / 2;
   }
 }
 

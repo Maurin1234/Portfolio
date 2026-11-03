@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFilter();
   initSeries();
   initPageTransition();
+  initStoryboard();
   initReveal();
   setYear();
 });
@@ -72,12 +73,15 @@ function initCursor() {
 
   // Zustände je nach Element unter der Maus
   document.addEventListener("mouseover", (e) => {
+    // data-cursor="Text" → grosser Kreis mit diesem Text (z.B. Storyboard)
+    const custom = e.target.closest("[data-cursor]");
     const project = e.target.closest(".work");
+    const big = custom || project;
     const interactive = e.target.closest("a, button");
 
-    cursor.classList.toggle("is-project", Boolean(project));
-    cursor.classList.toggle("is-hover", Boolean(interactive) && !project);
-    label.textContent = project ? "Ansehen" : "";
+    cursor.classList.toggle("is-project", Boolean(big));
+    cursor.classList.toggle("is-hover", Boolean(interactive) && !big);
+    label.textContent = custom ? custom.dataset.cursor : project ? "Ansehen" : "";
   });
 
   document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
@@ -374,6 +378,93 @@ function initSeries() {
   document.querySelectorAll(".series__item").forEach((item) => {
     item.addEventListener("click", () => item.classList.toggle("is-raw"));
   });
+}
+
+/* ---------- Storyboard: Szenen durchklicken ----------
+   Klick aufs Bild / Pfeile / Pfeiltasten / Wischen / Thumbnails. */
+function initStoryboard() {
+  const root = document.querySelector(".storyboard");
+  if (!root) return;
+
+  const slides = [...root.querySelectorAll(".storyboard__slide")];
+  const thumbs = [...root.querySelectorAll(".storyboard__thumb")];
+  const prev = root.querySelector(".storyboard__nav--prev");
+  const next = root.querySelector(".storyboard__nav--next");
+  const current = root.querySelector(".storyboard__current");
+  const progress = root.querySelector(".storyboard__progress");
+  const stage = root.querySelector(".storyboard__slides");
+  const pad = (n) => String(n).padStart(2, "0");
+  let index = 0;
+
+  root.querySelector(".storyboard__total").textContent = pad(slides.length);
+
+  function go(to) {
+    if (to < 0 || to >= slides.length || to === index) return;
+    const dir = to > index ? 1 : -1;
+    const from = slides[index];
+    const target = slides[to];
+
+    // Startposition der neuen Szene auf die richtige Seite setzen (ohne Animation)
+    target.style.transition = "none";
+    target.style.setProperty("--dir", dir);
+    target.getBoundingClientRect(); // Reflow erzwingen
+    target.style.transition = "";
+
+    from.style.setProperty("--dir", dir);
+    from.classList.remove("is-active");
+    from.classList.add("is-leaving");
+    setTimeout(() => from.classList.remove("is-leaving"), 900);
+
+    target.classList.add("is-active");
+    index = to;
+    update();
+  }
+
+  function update() {
+    current.textContent = pad(index + 1);
+    progress.style.setProperty("--progress", (index + 1) / slides.length);
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    thumbs.forEach((t, i) => t.classList.toggle("is-active", i === index));
+    thumbs[index]?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    stage.dataset.cursor = index === slides.length - 1 ? "Zurück" : "Weiter";
+  }
+
+  prev.addEventListener("click", () => go(index - 1));
+  next.addEventListener("click", () => go(index + 1));
+  thumbs.forEach((t, i) => t.addEventListener("click", () => go(i)));
+
+  // Klick aufs Bild: weiter (am Ende zurück zum Anfang)
+  let swiped = false;
+  stage.addEventListener("click", () => {
+    if (swiped) return (swiped = false); // Klick nach einem Wisch ignorieren
+    go(index === slides.length - 1 ? 0 : index + 1);
+  });
+
+  // Pfeiltasten, solange der Viewer sichtbar ist
+  let visible = false;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 }).observe(root);
+  document.addEventListener("keydown", (e) => {
+    if (!visible) return;
+    if (e.key === "ArrowRight") go(index + 1);
+    if (e.key === "ArrowLeft") go(index - 1);
+  });
+
+  // Wischen auf Touch-Geräten
+  let startX = null;
+  stage.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) {
+      swiped = true;
+      go(index + (dx < 0 ? 1 : -1));
+      setTimeout(() => (swiped = false), 400);
+    }
+    startX = null;
+  });
+
+  update();
 }
 
 /* ---------- Farbübergang beim Öffnen eines Projekts ----------

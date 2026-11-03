@@ -822,6 +822,187 @@ ul {
   }
 }
 
+/* ---------- Storyboard-Viewer ---------- */
+.storyboard {
+  padding: 0 var(--gutter);
+}
+
+/* Weisses "Papier", auf dem die Zeichnungen liegen */
+.storyboard__stage {
+  position: relative;
+  aspect-ratio: 1.6;
+  max-height: 80vh;
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+}
+
+.storyboard__slides {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.storyboard__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(var(--dir, 1) * 12%)) scale(0.96) rotate(calc(var(--dir, 1) * 1.5deg));
+  filter: blur(8px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.7s var(--ease),
+    visibility 0s 0.9s;
+}
+
+.storyboard__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.storyboard__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
+  transition-delay: 0s;
+}
+
+/* Ausgehende Szene fliegt in die Gegenrichtung */
+.storyboard__slide.is-leaving {
+  visibility: visible;
+  transform: translateX(calc(var(--dir, 1) * -12%)) scale(0.96) rotate(calc(var(--dir, 1) * -1.5deg));
+  transition-delay: 0s;
+}
+
+.storyboard__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s, background-color 0.3s, transform 0.3s var(--ease);
+}
+
+.storyboard__nav--prev { left: 1rem; }
+.storyboard__nav--next { right: 1rem; }
+
+.storyboard__stage:hover .storyboard__nav,
+.storyboard__nav:focus-visible {
+  opacity: 1;
+}
+
+.storyboard__nav:hover {
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.storyboard__nav:disabled {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.storyboard__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.2rem 0;
+}
+
+.storyboard__counter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.storyboard__current {
+  color: var(--text);
+}
+
+.storyboard__progress {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.storyboard__progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform 0.7s var(--ease);
+}
+
+.storyboard__thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+.storyboard__thumb {
+  flex: 0 0 auto;
+  width: clamp(72px, 9vw, 120px);
+  aspect-ratio: 1.6;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  opacity: 0.35;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: opacity 0.3s, outline-color 0.3s;
+}
+
+.storyboard__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.storyboard__thumb:hover {
+  opacity: 0.7;
+}
+
+.storyboard__thumb.is-active {
+  opacity: 1;
+  outline-color: var(--accent);
+}
+
+.storyboard-nav {
+  padding-top: clamp(40px, 6vw, 80px);
+}
+
+@media (hover: none) {
+  .storyboard__nav {
+    opacity: 1;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .storyboard__slide {
+    transform: none !important;
+    filter: none;
+  }
+}
+
 /* ---------- Farbthema Katerzmorga (orange) ---------- */
 .theme-katerzmorga {
   --bg: #d99b63;

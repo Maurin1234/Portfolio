@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storyboard zeichnen — Maurin Tomaschett</title>
+  <meta name="description" content="Storyboard zeichnen – eine fiktive Szene als illustriertes Storyboard von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Illustrationen</p>
+      <h1 class="project__title">Storyboard zeichnen</h1>
+      <p class="project__text">Eine fiktive Szene als illustriertes Storyboard.</p>
+      <p class="project__hint">Klicken, Pfeiltasten oder wischen, um durch die Szene zu blättern.</p>
+    </section>
+
+    <!-- ===== STORYBOARD-VIEWER (Logik: initStoryboard in main.js) =====
+         Neue Szene: <figure> kopieren + passenden Thumbnail-Button ergänzen -->
+    <section class="storyboard" aria-roledescription="Bildergalerie" aria-label="Storyboard">
+      <div class="storyboard__stage">
+        <div class="storyboard__slides" data-cursor="Weiter">
+          <figure class="storyboard__slide is-active" data-index="0">
+            <img src="../assets/img/projekte/storyboard/01.jpg" alt="Szene 1: Ein grosser Stiefel tritt ins Bild, im Hintergrund ein Baumhaus">
+          </figure>
+          <figure class="storyboard__slide" data-index="1">
+            <img src="../assets/img/projekte/storyboard/02.jpg" alt="Szene 2: Ein bärtiger Mann mit Hut senkt sein Fernglas">
+          </figure>
+          <figure class="storyboard__slide" data-index="2">
+            <img src="../assets/img/projekte/storyboard/03.jpg" alt="Szene 3: Blick von unten auf das Baumhaus in der Baumkrone" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="3">
+            <img src="../assets/img/projekte/storyboard/04.jpg" alt="Szene 4: Hände halten ein Notizbuch mit der Zahl 16690 vor einer Wand mit römischen Ziffern" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="4">
+            <img src="../assets/img/projekte/storyboard/05.jpg" alt="Szene 5: Schärfeverlagerung vom Notizbuch auf die Wand mit römischen Ziffern" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="5">
+            <img src="../assets/img/projekte/storyboard/06.jpg" alt="Szene 6: Ein Finger rollt einen Ziffernblock an der Wand" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="6">
+            <img src="../assets/img/projekte/storyboard/07.jpg" alt="Szene 7: Eine Strickleiter fällt vom Baumhaus herab" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="7">
+            <img src="../assets/img/projekte/storyboard/08.jpg" alt="Szene 8: Eine Hand greift nach der Kante der Plattform" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="8">
+            <img src="../assets/img/projekte/storyboard/09.jpg" alt="Szene 9: Der Mann blickt ins verlassene Innere des Baumhauses" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="9">
+            <img src="../assets/img/projekte/storyboard/10.jpg" alt="Szene 10: Ein Stiefel tritt auf einen gespannten Draht neben einer Flasche" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="10">
+            <img src="../assets/img/projekte/storyboard/11.jpg" alt="Szene 11: Aus einer Klappe in der Wand schiessen Holzspitzen hervor" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="11">
+            <img src="../assets/img/projekte/storyboard/12.jpg" alt="Szene 12: Weit aufgerissene grüne Augen in Nahaufnahme" loading="lazy">
+          </figure>
+          <figure class="storyboard__slide" data-index="12">
+            <img src="../assets/img/projekte/storyboard/13.jpg" alt="Szene 13: Blick von oben auf den am Boden liegenden Mann" loading="lazy">
+          </figure>
+        </div>
+
+        <button class="storyboard__nav storyboard__nav--prev" aria-label="Vorherige Szene">←</button>
+        <button class="storyboard__nav storyboard__nav--next" aria-label="Nächste Szene">→</button>
+      </div>
+
+      <div class="storyboard__bar">
+        <p class="storyboard__counter" aria-live="polite">
+          <span class="storyboard__current">01</span> / <span class="storyboard__total">13</span>
+        </p>
+        <div class="storyboard__progress"><span></span></div>
+      </div>
+
+      <div class="storyboard__thumbs">
+        <button class="storyboard__thumb is-active" data-index="0" aria-label="Szene 1">
+          <img src="../assets/img/projekte/storyboard/01.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="1" aria-label="Szene 2">
+          <img src="../assets/img/projekte/storyboard/02.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="2" aria-label="Szene 3">
+          <img src="../assets/img/projekte/storyboard/03.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="3" aria-label="Szene 4">
+          <img src="../assets/img/projekte/storyboard/04.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="4" aria-label="Szene 5">
+          <img src="../assets/img/projekte/storyboard/05.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="5" aria-label="Szene 6">
+          <img src="../assets/img/projekte/storyboard/06.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="6" aria-label="Szene 7">
+          <img src="../assets/img/projekte/storyboard/07.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="7" aria-label="Szene 8">
+          <img src="../assets/img/projekte/storyboard/08.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="8" aria-label="Szene 9">
+          <img src="../assets/img/projekte/storyboard/09.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="9" aria-label="Szene 10">
+          <img src="../assets/img/projekte/storyboard/10.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="10" aria-label="Szene 11">
+          <img src="../assets/img/projekte/storyboard/11.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="11" aria-label="Szene 12">
+          <img src="../assets/img/projekte/storyboard/12.jpg" alt="" loading="lazy">
+        </button>
+        <button class="storyboard__thumb" data-index="12" aria-label="Szene 13">
+          <img src="../assets/img/projekte/storyboard/13.jpg" alt="" loading="lazy">
+        </button>
+      </div>
+    </section>
+
+    <nav class="project-nav storyboard-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

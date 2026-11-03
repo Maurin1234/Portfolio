@@ -3,11 +3,56 @@
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initCursor();
   initMobileNav();
   initActiveNav();
+  initFilter();
   initReveal();
   setYear();
 });
+
+/* ---------- Custom Cursor ---------- */
+function initCursor() {
+  const cursor = document.querySelector(".cursor");
+  if (!cursor || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const dot = cursor.querySelector(".cursor__dot");
+  const ring = cursor.querySelector(".cursor__ring");
+  const label = cursor.querySelector(".cursor__label");
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+  });
+
+  // Ring folgt verzögert (weiche Bewegung)
+  const follow = () => {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(follow);
+  };
+  follow();
+
+  // Zustände je nach Element unter der Maus
+  document.addEventListener("mouseover", (e) => {
+    const project = e.target.closest(".work");
+    const interactive = e.target.closest("a, button");
+
+    cursor.classList.toggle("is-project", Boolean(project));
+    cursor.classList.toggle("is-hover", Boolean(interactive) && !project);
+    label.textContent = project ? "Ansehen" : "";
+  });
+
+  document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
+  document.addEventListener("mouseenter", () => cursor.classList.remove("is-hidden"));
+}
 
 /* ---------- Mobile Menü ---------- */
 function initMobileNav() {
@@ -51,6 +96,33 @@ function initActiveNav() {
   );
 
   sections.forEach((section) => observer.observe(section));
+}
+
+/* ---------- Arbeiten nach Kategorie filtern ---------- */
+function initFilter() {
+  const buttons = document.querySelectorAll(".filter__btn");
+  const works = document.querySelectorAll(".work");
+  const DURATION = 300; // ms, passend zur CSS-Transition
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
+      buttons.forEach((b) => b.classList.toggle("is-active", b === button));
+
+      // 1. alle ausblenden
+      works.forEach((work) => work.classList.add("is-hiding"));
+
+      // 2. passende wieder einblenden
+      setTimeout(() => {
+        works.forEach((work) => {
+          const match = filter === "alle" || work.dataset.category === filter;
+          work.hidden = !match;
+          if (match) requestAnimationFrame(() => work.classList.remove("is-hiding"));
+        });
+      }, DURATION);
+    });
+  });
 }
 
 /* ---------- Elemente beim Scrollen einblenden ---------- */

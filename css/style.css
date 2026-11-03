@@ -648,26 +648,31 @@ ul {
   transform: scale(1.03);
 }
 
-/* Masonry: Bilder behalten ihr Format (Hoch- & Querformat gemischt) */
-.series--masonry {
-  display: block;
-  columns: 2;
-  column-gap: clamp(12px, 2vw, 24px);
+/* Reihen-Layout: Hoch- & Querformate gemischt.
+   Jedes Bild wächst proportional zu seinem Seitenverhältnis (--r),
+   dadurch sind alle Bilder einer Reihe gleich hoch und die Reihe
+   füllt genau die volle Breite → oben und unten bündig. */
+.series--rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 24px);
 }
 
-.series--masonry .series__item {
-  aspect-ratio: auto;
-  break-inside: avoid;
-  margin-bottom: clamp(12px, 2vw, 24px);
+.series__row {
+  display: flex;
+  gap: clamp(12px, 2vw, 24px);
 }
 
-.series--masonry .series__item img {
-  position: static;
-  height: auto;
+.series--rows .series__item {
+  flex: var(--r, 1.5) 1 0;
+  aspect-ratio: var(--r, 1.5);
+}
+
+.series--rows .series__item img {
   transition: transform 0.8s var(--ease);
 }
 
-.series--masonry .series__item:hover img {
+.series--rows .series__item:hover img {
   transform: scale(1.03);
 }
 
@@ -682,8 +687,13 @@ ul {
     grid-template-columns: 1fr;
   }
 
-  .series--masonry {
-    columns: 1;
+  /* Handy: Bilder untereinander, volle Breite */
+  .series__row {
+    flex-direction: column;
+  }
+
+  .series--rows .series__item {
+    flex: none;
   }
 
   .series__item--wide {

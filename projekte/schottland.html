@@ -48,44 +48,53 @@
     </section>
 
     <!-- ===== BILDER =====
-         Masonry-Layout: Hoch- und Querformate behalten ihr Seitenverhältnis -->
-    <section class="series series--masonry">
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/01.jpg" alt="Frau im roten Campingstuhl auf einer grünen Klippe über dem Meer, umgeben von Schafen" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/02.jpg" alt="Person hinter einem Zaun vor hohen Felsnadeln im Meer" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/03.jpg" alt="Frau mit roter Mütze vor einer Felsformation im dichten Nebel" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/04.jpg" alt="Felsnadeln über grünen Hängen, oben im Nebel verschwindend" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/05.jpg" alt="Einzelne Felsnadel vor nebligen Klippen" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/06.jpg" alt="Grüne Hügellandschaft mit Felskante unter Wolken" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/07.jpg" alt="Wanderin mit Rucksack auf einem schmalen Pfad entlang steiler Felswände" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/08.jpg" alt="Frau steigt eine geschwungene Holztreppe an der Küste hinauf" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/09.jpg" alt="Frau sitzt auf einer Klippe über einer Bucht im Abendlicht" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/10.jpg" alt="Gotischer Kirchturm unter grauem Himmel in Edinburgh" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/11.jpg" alt="Hochlandrinder liegen im Gras vor einer Hügellandschaft" loading="lazy">
-      </figure>
-      <figure class="series__item">
-        <img src="../assets/img/projekte/schottland/12.jpg" alt="Historisches Gebäude mit grüner Kuppel hinter Bäumen" loading="lazy">
-      </figure>
+         Reihen-Layout: alle Bilder einer Reihe gleich hoch, jede Reihe volle Breite.
+         --r = Breite / Höhe des Bildes (Querformat 1.5, Hochformat 0.667) -->
+    <section class="series series--rows">
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/01.jpg" alt="Frau im roten Campingstuhl auf einer grünen Klippe über dem Meer, umgeben von Schafen" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 0.667">
+          <img src="../assets/img/projekte/schottland/02.jpg" alt="Person hinter einem Zaun vor hohen Felsnadeln im Meer" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/03.jpg" alt="Frau mit roter Mütze vor einer Felsformation im dichten Nebel" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/04.jpg" alt="Felsnadeln über grünen Hängen, oben im Nebel verschwindend" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 0.667">
+          <img src="../assets/img/projekte/schottland/05.jpg" alt="Einzelne Felsnadel vor nebligen Klippen" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/06.jpg" alt="Grüne Hügellandschaft mit Felskante unter Wolken" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/07.jpg" alt="Wanderin mit Rucksack auf einem schmalen Pfad entlang steiler Felswände" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 0.667">
+          <img src="../assets/img/projekte/schottland/08.jpg" alt="Frau steigt eine geschwungene Holztreppe an der Küste hinauf" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/09.jpg" alt="Frau sitzt auf einer Klippe über einer Bucht im Abendlicht" loading="lazy">
+        </figure>
+      </div>
+      <div class="series__row">
+        <figure class="series__item" style="--r: 0.667">
+          <img src="../assets/img/projekte/schottland/10.jpg" alt="Gotischer Kirchturm unter grauem Himmel in Edinburgh" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/11.jpg" alt="Hochlandrinder liegen im Gras vor einer Hügellandschaft" loading="lazy">
+        </figure>
+        <figure class="series__item" style="--r: 1.5">
+          <img src="../assets/img/projekte/schottland/12.jpg" alt="Historisches Gebäude mit grüner Kuppel hinter Bäumen" loading="lazy">
+        </figure>
+      </div>
     </section>
 
     <nav class="project-nav">

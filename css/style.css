@@ -676,6 +676,11 @@ ul {
   transform: scale(1.03);
 }
 
+/* Ohne Abstand unten (wenn danach direkt ein Projekt-Block folgt) */
+.series--flush {
+  padding-bottom: 0;
+}
+
 /* Bild über die volle Breite */
 .series__item--wide {
   grid-column: 1 / -1;

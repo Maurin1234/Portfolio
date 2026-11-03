@@ -394,7 +394,6 @@ ul {
   height: 20px;
   border: 2px solid var(--accent);
   pointer-events: none;
-  translate: -50% -50%;
 }
 
 @keyframes dot-in {

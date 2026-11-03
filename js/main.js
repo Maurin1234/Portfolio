@@ -173,16 +173,22 @@ function initHeroDots() {
     for (let i = 0; i < DOTS.rippleCount; i++) {
       const ripple = document.createElement("span");
       ripple.className = "ripple";
-      ripple.style.left = `${x}px`;
-      ripple.style.top = `${y}px`;
       layer.appendChild(ripple);
+
+      // Position + Grösse gemeinsam animieren → Mitte bleibt immer auf (x, y)
+      const box = (s) => ({
+        left: `${x - s / 2}px`,
+        top: `${y - s / 2}px`,
+        width: `${s}px`,
+        height: `${s}px`,
+      });
 
       const animation = ripple.animate(
         [
-          { width: "0px", height: "0px", borderRadius: shapes[0], rotate: `${rotate}deg` },
+          { ...box(0), borderRadius: shapes[0], transform: `rotate(${rotate}deg)` },
           { borderRadius: shapes[1], offset: 0.35 },
           { borderRadius: shapes[2], offset: 0.7 },
-          { width: `${size}px`, height: `${size}px`, borderRadius: shapes[3], rotate: `${rotate + 30}deg` },
+          { ...box(size), borderRadius: shapes[3], transform: `rotate(${rotate + 30}deg)` },
         ],
         { duration, delay: i * DOTS.rippleDelay, easing: "cubic-bezier(0.25, 0.5, 0.5, 1)", fill: "backwards" }
       );

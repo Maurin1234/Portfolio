@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schottland — Maurin Tomaschett</title>
+  <meta name="description" content="Schottland – sattes Grün, nebeldurchzogene Landschaften und Dudelsackgedudel in der Ferne. Fotografie von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Fotografie</p>
+      <h1 class="project__title">Schottland</h1>
+      <p class="project__text">
+        Sattes Grün, nebeldurchzogene Landschaften und Dudelsackgedudel in der Ferne.
+        Schottland hat etwas Magisches!
+      </p>
+    </section>
+
+    <!-- ===== BILDER =====
+         Masonry-Layout: Hoch- und Querformate behalten ihr Seitenverhältnis -->
+    <section class="series series--masonry">
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/01.jpg" alt="Frau im roten Campingstuhl auf einer grünen Klippe über dem Meer, umgeben von Schafen" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/02.jpg" alt="Person hinter einem Zaun vor hohen Felsnadeln im Meer" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/03.jpg" alt="Frau mit roter Mütze vor einer Felsformation im dichten Nebel" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/04.jpg" alt="Felsnadeln über grünen Hängen, oben im Nebel verschwindend" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/05.jpg" alt="Einzelne Felsnadel vor nebligen Klippen" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/06.jpg" alt="Grüne Hügellandschaft mit Felskante unter Wolken" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/07.jpg" alt="Wanderin mit Rucksack auf einem schmalen Pfad entlang steiler Felswände" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/08.jpg" alt="Frau steigt eine geschwungene Holztreppe an der Küste hinauf" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/09.jpg" alt="Frau sitzt auf einer Klippe über einer Bucht im Abendlicht" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/10.jpg" alt="Gotischer Kirchturm unter grauem Himmel in Edinburgh" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/11.jpg" alt="Hochlandrinder liegen im Gras vor einer Hügellandschaft" loading="lazy">
+      </figure>
+      <figure class="series__item">
+        <img src="../assets/img/projekte/schottland/12.jpg" alt="Historisches Gebäude mit grüner Kuppel hinter Bäumen" loading="lazy">
+      </figure>
+    </section>
+
+    <nav class="project-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

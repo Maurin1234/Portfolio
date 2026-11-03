@@ -648,6 +648,29 @@ ul {
   transform: scale(1.03);
 }
 
+/* Masonry: Bilder behalten ihr Format (Hoch- & Querformat gemischt) */
+.series--masonry {
+  display: block;
+  columns: 2;
+  column-gap: clamp(12px, 2vw, 24px);
+}
+
+.series--masonry .series__item {
+  aspect-ratio: auto;
+  break-inside: avoid;
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+
+.series--masonry .series__item img {
+  position: static;
+  height: auto;
+  transition: transform 0.8s var(--ease);
+}
+
+.series--masonry .series__item:hover img {
+  transform: scale(1.03);
+}
+
 /* Bild über die volle Breite */
 .series__item--wide {
   grid-column: 1 / -1;
@@ -657,6 +680,10 @@ ul {
 @media (max-width: 768px) {
   .series {
     grid-template-columns: 1fr;
+  }
+
+  .series--masonry {
+    columns: 1;
   }
 
   .series__item--wide {

@@ -2,7 +2,11 @@
    Portfolio – Maurin Tomaschett
    ========================================================= */
 
+/* Beim Neuladen immer oben starten (Browser merkt sich sonst die Position) */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
 document.addEventListener("DOMContentLoaded", () => {
+  initStartAtTop();
   initCursor();
   initHeroDots();
   initNameHover();
@@ -12,6 +16,23 @@ document.addEventListener("DOMContentLoaded", () => {
   initReveal();
   setYear();
 });
+
+/* ---------- Immer oben starten ----------
+   Menü-Links scrollen weich, ohne #anker in die URL zu schreiben –
+   sonst springt der Browser beim Neuladen wieder dorthin.          */
+function initStartAtTop() {
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  window.scrollTo(0, 0);
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
 
 /* ---------- Custom Cursor ---------- */
 function initCursor() {
@@ -132,7 +153,7 @@ function initHeroDots() {
     dot.addEventListener("click", () => {
       clearTimeout(lifeTimer);
       spawnRipples(spot.x, spot.y);
-      dot.remove();
+      remove(); // Punkt schrumpft wie ein Tropfen, der eintaucht
     });
   }
 
@@ -144,6 +165,11 @@ function initHeroDots() {
     const size = reach * 2;
     const duration = (reach / DOTS.rippleSpeed) * 1000;
 
+    // EINE Klecksform pro Klick, für alle Wellen gleich →
+    // konzentrische Ringe um den Punkt, wie bei einem Regentropfen
+    const rotate = Math.random() * 360;
+    const shapes = [randomBlob(), randomBlob(), randomBlob(), randomBlob()];
+
     for (let i = 0; i < DOTS.rippleCount; i++) {
       const ripple = document.createElement("span");
       ripple.className = "ripple";
@@ -151,24 +177,22 @@ function initHeroDots() {
       ripple.style.top = `${y}px`;
       layer.appendChild(ripple);
 
-      const rotate = Math.random() * 360;
       const animation = ripple.animate(
         [
-          { width: "20px", height: "20px", borderRadius: randomBlob(), rotate: `${rotate}deg` },
-          { borderRadius: randomBlob(), offset: 0.35 },
-          { borderRadius: randomBlob(), offset: 0.7 },
-          { width: `${size}px`, height: `${size}px`, borderRadius: randomBlob(), rotate: `${rotate + 40}deg` },
+          { width: "0px", height: "0px", borderRadius: shapes[0], rotate: `${rotate}deg` },
+          { borderRadius: shapes[1], offset: 0.35 },
+          { borderRadius: shapes[2], offset: 0.7 },
+          { width: `${size}px`, height: `${size}px`, borderRadius: shapes[3], rotate: `${rotate + 30}deg` },
         ],
-        { duration, delay: i * DOTS.rippleDelay, easing: "cubic-bezier(0.3, 0, 0.7, 1)", fill: "both" }
+        { duration, delay: i * DOTS.rippleDelay, easing: "cubic-bezier(0.25, 0.5, 0.5, 1)", fill: "backwards" }
       );
       animation.onfinish = () => ripple.remove();
     }
   }
 
-  // Leicht unregelmässige Klecksform per border-radius
-  // (Werte nahe 50 % → breitet sich gleichmässig in alle Richtungen aus)
+  // Zufällige, unregelmässige Klecksform per border-radius
   function randomBlob() {
-    const r = () => `${44 + Math.round(Math.random() * 12)}%`;
+    const r = () => `${30 + Math.round(Math.random() * 40)}%`;
     return `${r()} ${r()} ${r()} ${r()} / ${r()} ${r()} ${r()} ${r()}`;
   }
 

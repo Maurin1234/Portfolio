@@ -383,6 +383,7 @@ ul {
 }
 
 .dot.is-leaving {
+  pointer-events: none;
   animation: dot-out 0.35s var(--ease) forwards;
 }
 

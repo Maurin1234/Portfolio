@@ -280,18 +280,33 @@ ul {
 }
 
 /* Kopie des Namens VOR dem Portrait (von main.js erzeugt).
-   Bei Hover wird sie kreisförmig ab dem Cursor aufgedeckt. */
+   Hover = Fokuswechsel: Name wächst leicht und wird scharf,
+   das Portrait tritt unscharf in den Hintergrund. */
+.hero__name,
+.hero__image img {
+  transition: transform 0.7s var(--ease), filter 0.7s var(--ease), opacity 0.7s var(--ease);
+}
+
 .hero__name--front {
   position: absolute;
   inset: 0 0 auto 0;
   z-index: 3;
   pointer-events: none;
-  clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
-  transition: clip-path 0.8s var(--ease);
+  opacity: 0;
+  filter: blur(10px);
 }
 
-.hero__name--front.is-active {
-  clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%));
+.hero.name-focus .hero__name {
+  transform: scale(1.05);
+}
+
+.hero.name-focus .hero__name--front {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.hero.name-focus .hero__image img {
+  filter: blur(4px) brightness(0.7);
 }
 
 /* Vorname nur als Outline */

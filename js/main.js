@@ -128,10 +128,10 @@ function initHeroDots() {
     };
     const lifeTimer = setTimeout(remove, DOTS.lifetime);
 
-    dot.addEventListener("click", (e) => {
+    // Wellen starten exakt im Zentrum des Punkts
+    dot.addEventListener("click", () => {
       clearTimeout(lifeTimer);
-      const box = hero.getBoundingClientRect();
-      spawnRipples(e.clientX - box.left, e.clientY - box.top);
+      spawnRipples(spot.x, spot.y);
       dot.remove();
     });
   }
@@ -140,7 +140,7 @@ function initHeroDots() {
   function spawnRipples(x, y) {
     const box = hero.getBoundingClientRect();
     // weiteste Ecke + Reserve, damit der Klecks ganz aus dem Bild läuft
-    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) * 1.4;
+    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) * 1.15;
     const size = reach * 2;
     const duration = (reach / DOTS.rippleSpeed) * 1000;
 
@@ -165,9 +165,10 @@ function initHeroDots() {
     }
   }
 
-  // Zufällige, unregelmässige Klecksform per border-radius
+  // Leicht unregelmässige Klecksform per border-radius
+  // (Werte nahe 50 % → breitet sich gleichmässig in alle Richtungen aus)
   function randomBlob() {
-    const r = () => `${30 + Math.round(Math.random() * 40)}%`;
+    const r = () => `${44 + Math.round(Math.random() * 12)}%`;
     return `${r()} ${r()} ${r()} ${r()} / ${r()} ${r()} ${r()} ${r()}`;
   }
 
@@ -207,17 +208,12 @@ function initNameHover() {
     });
     if (over === active) return;
     active = over;
-
-    // Kreis startet / endet dort, wo der Cursor den Namen betritt / verlässt
-    const r = front.getBoundingClientRect();
-    front.style.setProperty("--x", `${e.clientX - r.left}px`);
-    front.style.setProperty("--y", `${e.clientY - r.top}px`);
-    front.classList.toggle("is-active", active);
+    hero.classList.toggle("name-focus", active);
   });
 
   hero.addEventListener("mouseleave", () => {
     active = false;
-    front.classList.remove("is-active");
+    hero.classList.remove("name-focus");
   });
 }
 

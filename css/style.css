@@ -528,6 +528,123 @@ ul {
   font-size: 0.9rem;
 }
 
+/* =========================================================
+   Projektseite (z.B. projekte/bildserie-ivo.html)
+   ========================================================= */
+.project {
+  padding: calc(var(--header-h) + clamp(40px, 8vw, 100px)) var(--gutter) clamp(40px, 6vw, 80px);
+}
+
+.project__back {
+  display: inline-block;
+  margin-bottom: clamp(32px, 5vw, 64px);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.project__back:hover {
+  color: var(--accent);
+}
+
+.project__category {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 10vw, 8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin-bottom: 2rem;
+}
+
+.project__text {
+  max-width: 640px;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.project__hint {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.project-nav {
+  padding: 0 var(--gutter) clamp(60px, 8vw, 100px);
+}
+
+/* Bildserie: bearbeitet, RAW liegt darüber und wird bei Hover sichtbar */
+.series {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  padding: 0 var(--gutter) clamp(60px, 8vw, 100px);
+}
+
+.series__item {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #111;
+}
+
+.series__item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.series__raw {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.series__label {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.series__item:hover .series__raw,
+.series__item.is-raw .series__raw,
+.series__item:hover .series__label,
+.series__item.is-raw .series__label {
+  opacity: 1;
+}
+
+.series__item:hover .series__label,
+.series__item.is-raw .series__label {
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .series {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Kontakt */
 .contact {
   display: grid;

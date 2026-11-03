@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initActiveNav();
   initFilter();
+  initSeries();
   initReveal();
   setYear();
 });
@@ -21,8 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
    Menü-Links scrollen weich, ohne #anker in die URL zu schreiben –
    sonst springt der Browser beim Neuladen wieder dorthin.          */
 function initStartAtTop() {
-  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  window.scrollTo(0, 0);
+  // Nur beim Neuladen nach oben – Links von Unterseiten (z.B. index.html#arbeiten)
+  // sollen weiterhin zum richtigen Abschnitt springen.
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (nav?.type === "reload") {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (e) => {
@@ -311,9 +317,13 @@ function initMobileNav() {
 /* ---------- Aktiven Menüpunkt beim Scrollen markieren ---------- */
 function initActiveNav() {
   const links = document.querySelectorAll(".nav__link");
+  // nur Anker auf derselben Seite (auf Unterseiten zeigen die Links auf ../index.html#…)
   const sections = [...links]
-    .map((link) => document.querySelector(link.getAttribute("href")))
+    .map((link) => link.getAttribute("href"))
+    .filter((href) => href.startsWith("#"))
+    .map((href) => document.querySelector(href))
     .filter(Boolean);
+  if (!sections.length) return;
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -354,6 +364,14 @@ function initFilter() {
         });
       }, DURATION);
     });
+  });
+}
+
+/* ---------- Bildserie: RAW per Tippen (Touch-Geräte ohne Hover) ---------- */
+function initSeries() {
+  if (window.matchMedia("(hover: hover)").matches) return; // Maus: CSS-Hover reicht
+  document.querySelectorAll(".series__item").forEach((item) => {
+    item.addEventListener("click", () => item.classList.toggle("is-raw"));
   });
 }
 

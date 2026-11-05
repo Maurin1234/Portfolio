@@ -925,6 +925,80 @@ ul {
   }
 }
 
+/* ---------- "Coming soon"-Bild (Video folgt) ---------- */
+.soon {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.soon img {
+  width: 100%;
+  transition: transform 1.2s var(--ease), filter 0.8s var(--ease);
+}
+
+.soon:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.45) blur(2px);
+}
+
+.soon__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 6rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Buchstaben steigen nacheinander auf */
+.soon__text span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(6deg);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--i) * 35ms);
+}
+
+.soon:hover .soon__text span {
+  opacity: 1;
+  transform: none;
+}
+
+/* Roter "Aufnahme"-Punkt */
+.soon__dot {
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.4s, transform 0.5s var(--ease);
+}
+
+.soon:hover .soon__dot {
+  opacity: 1;
+  transform: scale(1);
+  animation: rec 1.2s ease-in-out 0.5s infinite;
+}
+
+@keyframes rec {
+  50% { opacity: 0.2; }
+}
+
+/* Touch-Geräte (kein Hover): Text immer sichtbar */
+@media (hover: none) {
+  .soon img { filter: brightness(0.55); }
+  .soon__text span, .soon__dot { opacity: 1; transform: none; }
+}
+
 /* Video über einer Bildserie: Abstand zu den Fotos */
 .video-feature--spaced {
   margin-bottom: clamp(12px, 2vw, 24px);

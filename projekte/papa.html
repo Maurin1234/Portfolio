@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Papa — Maurin Tomaschett</title>
+  <meta name="description" content="Papa – ein Kurzfilm über meinen Vater. Bald hier zu sehen.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Videos</p>
+      <h1 class="project__title">Papa</h1>
+      <p class="project__text">
+        Zu zweit haben wir einen Kurzfilm über meinen Vater gedreht. Ein sehr persönliches
+        und schönes Projekt. Das Video wird hier bald erscheinen.
+      </p>
+    </section>
+
+    <!-- ===== VIDEO (folgt) =====
+         Sobald das Video online ist: diesen Block durch den Video-Block
+         aus pur.html ersetzen (YouTube-ID anpassen). -->
+    <section class="video-feature">
+      <figure class="soon">
+        <img src="../assets/img/projekte/papa/thumb.jpg" alt="Ein Mann mit Hund im Wald vor Bergen – Standbild aus dem Kurzfilm «Papa»">
+        <figcaption class="soon__overlay">
+          <span class="soon__dot" aria-hidden="true"></span>
+          <span class="soon__text" aria-label="Coming soon"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">m</span><span style="--i:3">i</span><span style="--i:4">n</span><span style="--i:5">g</span><span style="--i:6">&nbsp;</span><span style="--i:7">s</span><span style="--i:8">o</span><span style="--i:9">o</span><span style="--i:10">n</span></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <nav class="project-nav storyboard-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

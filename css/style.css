@@ -1279,6 +1279,24 @@ ul {
   outline-color: var(--accent);
 }
 
+/* Quadratische Variante (z.B. Gestaltgesetze) */
+.storyboard--square .storyboard__stage {
+  aspect-ratio: 1;
+  max-height: none;
+  width: min(100%, 80vh);
+}
+
+.storyboard--square .storyboard__bar,
+.storyboard--square .storyboard__thumbs {
+  width: min(100%, 80vh);
+  margin: 0 auto;
+}
+
+.storyboard--square .storyboard__thumb {
+  aspect-ratio: 1;
+  width: clamp(56px, 7vw, 84px);
+}
+
 .storyboard-nav {
   padding-top: clamp(40px, 6vw, 80px);
 }

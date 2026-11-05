@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Die Farben in uns — Maurin Tomaschett</title>
+  <meta name="description" content="Die Farben in uns – ein Film aus einer Projektwoche in Berlin. Idee und Regie: Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Videos</p>
+      <h1 class="project__title">Die Farben in uns</h1>
+      <p class="project__text">
+        Ein Film, der in einer Projektwoche in Berlin entstanden ist. Ich durfte die Idee
+        entwickeln und Regie führen.
+      </p>
+    </section>
+
+    <!-- ===== VIDEO =====
+         YouTube-Video einbetten: VIDEO-ID im src ersetzen
+         (bei https://youtu.be/evNgnvj4yDE ist die ID "evNgnvj4yDE") -->
+    <section class="video-feature">
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/ySuY0YfOKCs?rel=0"
+                title="Die Farben in uns"
+                allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <nav class="project-nav storyboard-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

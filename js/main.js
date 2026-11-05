@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
   initActiveNav();
   initFilter();
+  initSurprise();
   initSeries();
   initPageTransition();
   initStoryboard();
@@ -509,6 +510,70 @@ function initReels() {
   modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) close();
+  });
+}
+
+/* ---------- Überraschung: zufälliges Projekt + Feuerwerk beim Hover ---------- */
+function initSurprise() {
+  const button = document.querySelector(".surprise");
+  if (!button) return;
+  const sparks = button.querySelector(".surprise__sparks");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+
+  // Eine Explosion: Funken fliegen von einem Punkt am Button-Rand nach aussen
+  function burst() {
+    const w = button.offsetWidth;
+    const h = button.offsetHeight;
+    const side = Math.random();
+    const x = side < 0.5 ? Math.random() * w : (side < 0.75 ? -6 : w + 6);
+    const y = side < 0.5 ? (Math.random() < 0.5 ? -8 : h + 8) : Math.random() * h;
+    const count = 10 + Math.floor(Math.random() * 6);
+
+    for (let i = 0; i < count; i++) {
+      const spark = document.createElement("span");
+      spark.className = "spark";
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      sparks.appendChild(spark);
+
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+      const dist = 18 + Math.random() * 22;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      spark.animate(
+        [
+          { transform: "translate(0, 0) scale(1)", opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) scale(0.8)`, opacity: 1, offset: 0.6 },
+          { transform: `translate(${dx * 1.15}px, ${dy * 1.15 + 8}px) scale(0)`, opacity: 0 }, // fällt leicht
+        ],
+        { duration: 700 + Math.random() * 300, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)" }
+      ).onfinish = () => spark.remove();
+    }
+  }
+
+  if (!reduced) {
+    button.addEventListener("mouseenter", () => {
+      burst();
+      timer = setInterval(burst, 380);
+    });
+    button.addEventListener("mouseleave", () => clearInterval(timer));
+  }
+
+  // Klick: zufälliges Projekt öffnen (mit Farbübergang, falls das Projekt einen hat)
+  button.addEventListener("click", (e) => {
+    const works = [...document.querySelectorAll("a.work[href]")];
+    if (!works.length) return;
+    const pick = works[Math.floor(Math.random() * works.length)];
+    clearInterval(timer);
+    for (let i = 0; i < 3; i++) setTimeout(burst, i * 90);
+
+    setTimeout(() => {
+      pick.dispatchEvent(new MouseEvent("click", {
+        bubbles: true, cancelable: true, button: 0,
+        clientX: e.clientX, clientY: e.clientY,
+      }));
+    }, 350);
   });
 }
 

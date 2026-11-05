@@ -86,6 +86,14 @@ function initCursor() {
 
   document.addEventListener("mouseleave", () => cursor.classList.add("is-hidden"));
   document.addEventListener("mouseenter", () => cursor.classList.remove("is-hidden"));
+
+  // Über eingebetteten Videos (iframes) bekommt die Seite keine Mausbewegungen mehr –
+  // eigenen Cursor ausblenden, dort gilt der normale Cursor. Sobald sich die Maus
+  // wieder auf der Seite bewegt, erscheint er wieder.
+  document.querySelectorAll("iframe").forEach((frame) => {
+    frame.addEventListener("mouseenter", () => cursor.classList.add("is-hidden"));
+  });
+  window.addEventListener("mousemove", () => cursor.classList.remove("is-hidden"));
 }
 
 /* ---------- Hero: rote Punkte im schwarzen Bereich ----------

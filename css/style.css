@@ -999,6 +999,37 @@ ul {
   .soon__text span, .soon__dot { opacity: 1; transform: none; }
 }
 
+/* ---------- Illustrations-Raster (quadratisch) ---------- */
+.illu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  padding: 0 var(--gutter) clamp(60px, 8vw, 100px);
+}
+
+.illu-grid__item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+}
+
+.illu-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.illu-grid__item:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+  .illu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Video über einer Bildserie: Abstand zu den Fotos */
 .video-feature--spaced {
   margin-bottom: clamp(12px, 2vw, 24px);

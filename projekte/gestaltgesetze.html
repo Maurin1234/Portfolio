@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Die Gestaltgesetze — Maurin Tomaschett</title>
+  <meta name="description" content="Die Gestaltgesetze – eine gruselige Illustrationsserie von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Illustrationen</p>
+      <h1 class="project__title">Die Gestaltgesetze</h1>
+      <p class="project__text">Eine Illustration über die Gestaltgesetze. Vorsicht, Gruselgefahr!</p>
+    </section>
+
+    <!-- ===== ILLUSTRATIONEN ===== quadratisches Raster, 4 pro Reihe (Handy: 2) -->
+    <section class="illu-grid">
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/01.jpg" alt="Titel: Immer dieser Horror mit den 7 Gestaltgesetzen" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/02.jpg" alt="Gesetz der Nähe: Hochhausfenster in Gruppen, dazwischen eine blutige Zigarette" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/03.jpg" alt="Gesetz der Kontinuität: blutige Fussspuren über einen Zebrastreifen" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/04.jpg" alt="Gesetz der guten Gestalt: ein aus Blut gemaltes Hexagramm" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/05.jpg" alt="Gesetz der Geschlossenheit: eine Klinge schneidet durch einen unvollständigen Kreis" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/06.jpg" alt="Gesetz der Erfahrung: ein blutiger Handabdruck" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/07.jpg" alt="Gesetz der Figur-Grund-Beziehung: ein Totenkopf, der sich im Blutfleck verbirgt" loading="lazy">
+      </figure>
+      <figure class="illu-grid__item">
+        <img src="../assets/img/projekte/gestaltgesetze/08.jpg" alt="Gesetz der Ähnlichkeit: Grabsteine und Kreuze, dazwischen ein toter Vogel" loading="lazy">
+      </figure>
+    </section>
+
+    <nav class="project-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

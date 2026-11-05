@@ -792,19 +792,125 @@ ul {
   margin: 0 auto;
 }
 
-/* Höhe = 9:16-Video + Kopf- und Fusszeile von Instagram */
+/* Reel-Kachel (Vorschau, Klick öffnet Popup) */
 .reel {
-  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 0;
   border-radius: 8px;
   overflow: hidden;
-  background: #fff;
+  background: #111;
+  cursor: pointer;
 }
 
-.reel iframe {
+.reel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease), filter 0.5s;
+}
+
+.reel:hover img {
+  transform: scale(1.04);
+  filter: brightness(0.8);
+}
+
+.reel__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  padding-left: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s var(--ease);
+}
+
+.reel:hover .reel__play {
+  transform: scale(1.12);
+}
+
+/* Popup mit dem Instagram-Reel */
+.reel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.reel-modal[hidden] {
+  display: none;
+}
+
+.reel-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade 0.3s ease forwards;
+}
+
+.reel-modal__box {
+  --w: min(400px, 100%);
+  position: relative;
+  width: var(--w);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100svh - 32px);
+  overflow: auto;
+  border-radius: 12px;
+  background: #fff;
+  animation: modal-in 0.5s var(--ease) both;
+}
+
+.reel-modal__frame iframe {
   display: block;
   width: 100%;
-  height: calc(100cqw * 16 / 9 + 150px);
+  height: 720px;
   border: 0;
+}
+
+.reel-modal__link {
+  display: block;
+  padding: 0.9rem;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.reel-modal__link:hover {
+  color: var(--accent);
+}
+
+.reel-modal__close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
 }
 
 .reels-link {

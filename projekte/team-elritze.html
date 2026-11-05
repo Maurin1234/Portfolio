@@ -47,23 +47,34 @@
       </p>
     </section>
 
-    <!-- ===== INSTAGRAM-REELS =====
-         Reel einbetten: Block kopieren und die ID ersetzen
-         (bei instagram.com/reel/DbiTniACD6x/ ist die ID "DbiTniACD6x") -->
+    <!-- ===== INSTAGRAM-REELS (Logik: initReels in main.js) =====
+         Klick auf eine Kachel öffnet das Reel im Popup.
+         Neues Reel: <button> kopieren, data-reel = ID aus dem Link
+         (instagram.com/reel/DbiTniACD6x/ → "DbiTniACD6x"), Vorschaubild ersetzen -->
     <section class="reels">
-      <div class="reel">
-        <iframe src="https://www.instagram.com/reel/DbiTniACD6x/embed/" title="Team Elritze – Reel 1"
-                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-      </div>
-      <div class="reel">
-        <iframe src="https://www.instagram.com/reel/DbWTXm1i6Tf/embed/" title="Team Elritze – Reel 2"
-                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-      </div>
-      <div class="reel">
-        <iframe src="https://www.instagram.com/reel/DcqB74Oi4Bf/embed/" title="Team Elritze – Reel 3"
-                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
-      </div>
+      <button class="reel" data-reel="DbiTniACD6x" data-cursor="Abspielen" aria-label="Reel 1 abspielen: Köder in der Hand am Bergsee">
+        <img src="../assets/img/projekte/team-elritze/reel-01.jpg" alt="" loading="lazy">
+        <span class="reel__play" aria-hidden="true">▶</span>
+      </button>
+      <button class="reel" data-reel="DbWTXm1i6Tf" data-cursor="Abspielen" aria-label="Reel 2 abspielen: Fischer im Nebel am Bergsee">
+        <img src="../assets/img/projekte/team-elritze/reel-02.jpg" alt="" loading="lazy">
+        <span class="reel__play" aria-hidden="true">▶</span>
+      </button>
+      <button class="reel" data-reel="DcqB74Oi4Bf" data-cursor="Abspielen" aria-label="Reel 3 abspielen: Fischer mit Rute im Wasser">
+        <img src="../assets/img/projekte/team-elritze/reel-03.jpg" alt="" loading="lazy">
+        <span class="reel__play" aria-hidden="true">▶</span>
+      </button>
     </section>
+
+    <!-- Popup für das Instagram-Reel -->
+    <div class="reel-modal" hidden>
+      <div class="reel-modal__backdrop" data-close></div>
+      <div class="reel-modal__box" role="dialog" aria-modal="true" aria-label="Instagram-Reel">
+        <button class="reel-modal__close" data-close aria-label="Schliessen">✕</button>
+        <div class="reel-modal__frame"></div>
+        <a class="reel-modal__link" href="#" target="_blank" rel="noopener">Auf Instagram öffnen ↗</a>
+      </div>
+    </div>
 
     <div class="reels-link">
       <a href="https://www.instagram.com/team_elritze/" target="_blank" rel="noopener" class="pill">Team Elritze auf Instagram ↗</a>

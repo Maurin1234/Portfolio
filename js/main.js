@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSeries();
   initPageTransition();
   initStoryboard();
+  initReels();
   initReveal();
   setYear();
 });
@@ -90,8 +91,8 @@ function initCursor() {
   // Über eingebetteten Videos (iframes) bekommt die Seite keine Mausbewegungen mehr –
   // eigenen Cursor ausblenden, dort gilt der normale Cursor. Sobald sich die Maus
   // wieder auf der Seite bewegt, erscheint er wieder.
-  document.querySelectorAll("iframe").forEach((frame) => {
-    frame.addEventListener("mouseenter", () => cursor.classList.add("is-hidden"));
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.tagName === "IFRAME") cursor.classList.add("is-hidden");
   });
   window.addEventListener("mousemove", () => cursor.classList.remove("is-hidden"));
 }
@@ -474,6 +475,41 @@ function initStoryboard() {
   });
 
   update();
+}
+
+/* ---------- Instagram-Reels: Kachel → Popup ----------
+   Das Instagram-Fenster wird erst beim Klick geladen (schneller, keine Cookies vorher). */
+function initReels() {
+  const modal = document.querySelector(".reel-modal");
+  if (!modal) return;
+  const frame = modal.querySelector(".reel-modal__frame");
+  const link = modal.querySelector(".reel-modal__link");
+  let lastFocus = null;
+
+  function open(id, trigger) {
+    lastFocus = trigger;
+    frame.innerHTML = `<iframe src="https://www.instagram.com/reel/${id}/embed/" title="Instagram-Reel"
+      allowtransparency="true" allowfullscreen scrolling="no"></iframe>`;
+    link.href = `https://www.instagram.com/reel/${id}/`;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".reel-modal__close").focus();
+  }
+
+  function close() {
+    modal.hidden = true;
+    frame.innerHTML = ""; // stoppt das Video
+    document.body.style.overflow = "";
+    lastFocus?.focus();
+  }
+
+  document.querySelectorAll(".reel[data-reel]").forEach((reel) => {
+    reel.addEventListener("click", () => open(reel.dataset.reel, reel));
+  });
+  modal.querySelectorAll("[data-close]").forEach((el) => el.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
 }
 
 /* ---------- Farbübergang beim Öffnen eines Projekts ----------

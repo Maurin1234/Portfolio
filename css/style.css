@@ -782,6 +782,11 @@ ul {
   background: #111;
 }
 
+/* Video über einer Bildserie: Abstand zu den Fotos */
+.video-feature--spaced {
+  margin-bottom: clamp(12px, 2vw, 24px);
+}
+
 /* Altes 4:3-Material (z.B. VHS) – schmaler, damit es nicht zu hoch wird */
 .video--4x3 {
   aspect-ratio: 4 / 3;

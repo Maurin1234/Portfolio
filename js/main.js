@@ -371,7 +371,8 @@ function initFilter() {
       // 2. passende wieder einblenden
       setTimeout(() => {
         works.forEach((work) => {
-          const match = filter === "alle" || work.dataset.category === filter;
+          // data-category kann mehrere Kategorien enthalten, z.B. "fotografie videos"
+          const match = filter === "alle" || work.dataset.category.split(" ").includes(filter);
           work.hidden = !match;
           if (match) requestAnimationFrame(() => work.classList.remove("is-hiding"));
         });

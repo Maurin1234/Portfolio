@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Elritze — Maurin Tomaschett</title>
+  <meta name="description" content="Team Elritze – Social-Media-Reels für einen Fischerverein, gefilmt und geschnitten von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Videos</p>
+      <h1 class="project__title">Team Elritze</h1>
+      <p class="project__text">
+        Für den Fischerverein «Team Elritze» durfte ich einige Social-Media-Reels filmen
+        und schneiden.
+      </p>
+    </section>
+
+    <!-- ===== INSTAGRAM-REELS =====
+         Reel einbetten: Block kopieren und die ID ersetzen
+         (bei instagram.com/reel/DbiTniACD6x/ ist die ID "DbiTniACD6x") -->
+    <section class="reels">
+      <div class="reel">
+        <iframe src="https://www.instagram.com/reel/DbiTniACD6x/embed/" title="Team Elritze – Reel 1"
+                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </div>
+      <div class="reel">
+        <iframe src="https://www.instagram.com/reel/DbWTXm1i6Tf/embed/" title="Team Elritze – Reel 2"
+                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </div>
+      <div class="reel">
+        <iframe src="https://www.instagram.com/reel/DcqB74Oi4Bf/embed/" title="Team Elritze – Reel 3"
+                loading="lazy" allowtransparency="true" allowfullscreen scrolling="no"></iframe>
+      </div>
+    </section>
+
+    <div class="reels-link">
+      <a href="https://www.instagram.com/team_elritze/" target="_blank" rel="noopener" class="pill">Team Elritze auf Instagram ↗</a>
+    </div>
+
+    <nav class="project-nav storyboard-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

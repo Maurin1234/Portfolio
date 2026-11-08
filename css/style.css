@@ -466,18 +466,55 @@ ul {
   font-weight: 300;
 }
 
-/* Werdegang: Nummer links, Text rechts, mit Trennlinie */
+/* Werdegang als Zeitstrahl: Jahr + Punkt links, Linie verbindet die Stationen */
 .about__steps {
+  --year-w: clamp(64px, 9vw, 120px);   /* Breite der Jahres-Spalte */
+  --line-x: calc(var(--year-w) + clamp(16px, 2vw, 28px)); /* Position der Linie */
+  position: relative;
   max-width: 1000px;
   margin-left: auto;
 }
 
+/* Die durchgehende Linie */
+.about__steps::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0;
+  left: var(--line-x);
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), var(--line) 85%, transparent);
+}
+
 .about__step {
+  position: relative;
   display: grid;
-  grid-template-columns: clamp(56px, 10vw, 140px) minmax(0, 1fr);
-  column-gap: clamp(16px, 3vw, 40px);
-  padding: clamp(28px, 4vw, 48px) 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: var(--year-w) minmax(0, 1fr);
+  column-gap: calc((var(--line-x) - var(--year-w)) * 2);
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.about__step:last-child {
+  padding-bottom: 0;
+}
+
+/* Punkt auf der Linie */
+.about__step::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: var(--line-x);
+  width: 13px;
+  height: 13px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  transition: background-color 0.4s;
+}
+
+.about__step:hover::before {
+  background: var(--accent);
 }
 
 .about__step > p {
@@ -489,14 +526,16 @@ ul {
   margin-top: 1rem;
 }
 
-.about__num {
+.about__year {
   grid-row: 1 / span 5;
+  padding-top: 0.15rem;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 3.2rem);
-  font-weight: 900;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 800;
   line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--muted);
+  text-align: right;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .about__title {
@@ -506,7 +545,7 @@ ul {
   font-size: clamp(1.3rem, 2.4vw, 1.9rem);
   font-weight: 800;
   line-height: 1.15;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .about__sub {

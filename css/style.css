@@ -1485,6 +1485,51 @@ ul {
   clip-path: circle(150vmax at var(--x) var(--y));
 }
 
+/* ---------- Rechtliches (Impressum, Datenschutz) ---------- */
+.legal {
+  max-width: 760px;
+  padding: 0 var(--gutter) clamp(80px, 10vw, 140px);
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.legal h2 {
+  margin: 2.6rem 0 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.legal p + p {
+  margin-top: 1rem;
+}
+
+.legal a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  transition: color 0.3s;
+}
+
+.legal a:hover {
+  color: var(--accent);
+}
+
+.legal__intro {
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.legal__date {
+  margin-top: 3rem !important;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
 /* Kontakt */
 .contact {
   display: grid;
@@ -1525,10 +1570,27 @@ ul {
 
 /* Footer */
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 2rem var(--gutter);
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.footer__links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer__links a {
+  transition: color 0.3s;
+}
+
+.footer__links a:hover {
+  color: var(--accent);
 }
 
 /* =========================================================

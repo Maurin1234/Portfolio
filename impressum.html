@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Impressum — Maurin Tomaschett</title>
+  <meta name="description" content="Impressum, Haftungsausschluss und Urheberrecht der Website von Maurin Tomaschett.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="index.html#arbeiten" class="nav__link">Arbeiten</a>
+      <a href="index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="project">
+      <a href="index.html" class="project__back">← Zur Startseite</a>
+      <p class="project__category">Rechtliches</p>
+      <h1 class="project__title">Impressum</h1>
+    </section>
+
+    <article class="legal">
+      <h2>Kontakt &amp; Verantwortlich für den Inhalt</h2>
+      <p>
+        Maurin Tomaschett<br>
+        <!-- TODO: Adresse eintragen -->
+        [Strasse Nr.]<br>
+        [PLZ Ort]<br>
+        Schweiz
+      </p>
+      <p>E-Mail: <a href="mailto:maurin.tomaschett@hotmail.ch">maurin.tomaschett@hotmail.ch</a></p>
+
+      <h2>Haftungsausschluss</h2>
+      <p>
+        Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit,
+        Vollständigkeit und Aktualität der Inhalte kann ich jedoch keine Gewähr übernehmen.
+        Haftungsansprüche wegen Schäden materieller oder immaterieller Art, die aus dem Zugriff
+        auf oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch
+        Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden
+        ausgeschlossen.
+      </p>
+      <p>
+        Ich behalte mir ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne
+        gesonderte Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung
+        zeitweise oder endgültig einzustellen.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Website enthält Verweise auf Websites Dritter (z.&nbsp;B. YouTube, Instagram,
+        LinkedIn). Diese liegen ausserhalb meines Verantwortungsbereichs. Für deren Inhalte
+        sind ausschliesslich die jeweiligen Anbieter verantwortlich. Der Zugriff und die Nutzung
+        solcher Websites erfolgen auf eigene Gefahr.
+      </p>
+
+      <h2 id="urheberrecht">Urheberrecht</h2>
+      <p>
+        Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos, Illustrationen,
+        Videos und anderen Dateien auf dieser Website gehören ausschliesslich Maurin Tomaschett
+        oder den speziell genannten Rechteinhabern.
+      </p>
+      <p>
+        Für die Reproduktion, Veröffentlichung oder sonstige Verwendung von Elementen dieser
+        Website – ganz oder in Teilen – ist die vorgängige schriftliche Zustimmung der
+        Rechteinhaber einzuholen. Wer ohne Einwilligung eine Urheberrechtsverletzung begeht,
+        kann sich nach dem schweizerischen Urheberrechtsgesetz (URG) strafbar und
+        gegebenenfalls schadenersatzpflichtig machen.
+      </p>
+      <p>
+        Einige Projekte sind in Zusammenarbeit mit anderen Personen oder für Auftraggebende
+        entstanden (z.&nbsp;B. «Katerzmorga», «Team Elritze», «Die Farben in uns», «Pur»,
+        «Papa»). Die Rechte an diesen Werken liegen gegebenenfalls gemeinsam bei den
+        Beteiligten bzw. bei den Auftraggebenden. Eingebettete Inhalte von YouTube und Instagram
+        unterliegen zusätzlich den Bedingungen der jeweiligen Plattform.
+      </p>
+
+      <h2>Datenschutz</h2>
+      <p>
+        Informationen zur Bearbeitung von Personendaten findest du in der
+        <a href="datenschutz.html">Datenschutzerklärung</a>.
+      </p>
+
+      <p class="legal__date">Stand: November 2026</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+    <nav class="footer__links" aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

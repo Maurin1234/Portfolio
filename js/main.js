@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSeries();
   initPageTransition();
   initStoryboard();
+  initFan();
   initReels();
   initReveal();
   setYear();
@@ -575,6 +576,46 @@ function initSurprise() {
       }));
     }, 350);
   });
+}
+
+/* ---------- Plakat-Fächer: mittleres Plakat ganz sichtbar ----------
+   Klick auf ein seitliches Plakat dreht den Fächer, bis es in der Mitte liegt.
+   Funktioniert mit beliebig vielen Plakaten (je eins links/rechts sichtbar). */
+function initFan() {
+  const items = [...document.querySelectorAll(".fan__item")];
+  if (!items.length) return;
+  const n = items.length;
+  let center = Math.floor(n / 2); // Start: mittleres Plakat (Trudi)
+
+  function layout() {
+    items.forEach((item, i) => {
+      const offset = (i - center + n) % n; // 0 = Mitte, 1 = rechts, n-1 = links
+      const pos = offset === 0 ? "center" : offset === 1 ? "right" : offset === n - 1 ? "left" : "hidden";
+      item.dataset.pos = pos;
+      item.setAttribute("aria-current", pos === "center" ? "true" : "false");
+      item.tabIndex = pos === "center" ? -1 : 0;
+    });
+  }
+
+  items.forEach((item, i) => {
+    item.addEventListener("click", () => {
+      if (i === center) return;
+      center = i;
+      layout();
+    });
+  });
+
+  // Pfeiltasten, solange der Fächer sichtbar ist
+  let visible = false;
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 })
+    .observe(document.querySelector(".fan"));
+  document.addEventListener("keydown", (e) => {
+    if (!visible) return;
+    if (e.key === "ArrowRight") { center = (center + 1) % n; layout(); }
+    if (e.key === "ArrowLeft")  { center = (center - 1 + n) % n; layout(); }
+  });
+
+  layout();
 }
 
 /* ---------- Farbübergang beim Öffnen eines Projekts ----------

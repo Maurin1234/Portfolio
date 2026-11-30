@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Werbung für Rooted — Maurin Tomaschett</title>
+  <meta name="description" content="Werbung für Rooted – eine Plakatkampagne für ein fiktives Pflanzen-Start-up von Maurin Tomaschett.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;800;900&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+</head>
+<body>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+  </div>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <a href="../index.html" class="header__logo">MT<span class="accent">.</span></a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="../index.html#ueber-mich" class="nav__link">Über mich</a>
+      <a href="../index.html#arbeiten" class="nav__link is-active">Arbeiten</a>
+      <a href="../index.html#kontakt" class="nav__link">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== PROJEKT-KOPF ===== -->
+    <section class="project">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+      <p class="project__category">Illustrationen</p>
+      <h1 class="project__title">Werbung für Rooted</h1>
+      <p class="project__text">
+        Für ein fiktives Pflanzen-Start-up habe ich eine Plakatkampagne entworfen. Dabei habe ich
+        bewusst nach zweideutigen Anspielungen in der Welt der Zimmerpflanzen gesucht und mir dazu
+        plakative Überschriften überlegt.
+      </p>
+      <p class="project__hint">Ein seitliches Plakat anklicken, um es nach vorne zu holen.</p>
+    </section>
+
+    <!-- ===== PLAKAT-FÄCHER (Logik: initFan in main.js) =====
+         Das mittlere Plakat ist ganz sichtbar; Klick auf ein seitliches holt es in die Mitte. -->
+    <section class="fan" aria-label="Plakate">
+      <div class="fan__stage">
+      <button class="fan__item" data-index="0" aria-label="Plakat 1 zeigen">
+        <img src="../assets/img/projekte/rooted/plakat-01.jpg" alt="Plakat «Lea und Sara wollen neue Töpfe»: zwei Aloe-Pflanzen in Töpfen, die in einem BH stecken">
+      </button>
+      <button class="fan__item" data-index="1" aria-label="Plakat 2 zeigen">
+        <img src="../assets/img/projekte/rooted/plakat-02.jpg" alt="Plakat «Trudi will auch mal feucht werden»: eine vertrocknete Pflanze auf dem Nachttisch neben dem Bett">
+      </button>
+      <button class="fan__item" data-index="2" aria-label="Plakat 3 zeigen">
+        <img src="../assets/img/projekte/rooted/plakat-03.jpg" alt="Plakat «Ueli war gewollt»: ein Steckling im Wasserglas, daneben Kondomverpackungen">
+      </button>
+      </div>
+    </section>
+
+    <nav class="project-nav storyboard-nav">
+      <a href="../index.html#arbeiten" class="project__back">← Alle Arbeiten</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Maurin Tomaschett</p>
+    <nav class="footer__links" aria-label="Rechtliches">
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+    </nav>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

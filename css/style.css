@@ -1175,6 +1175,82 @@ ul {
   }
 }
 
+/* ---------- Plakat-Fächer (Rooted) ---------- */
+.fan {
+  padding: clamp(20px, 4vw, 60px) var(--gutter) 0;
+  overflow: hidden;
+}
+
+.fan__stage {
+  --w: min(34vw, 380px, 46vh);  /* Breite eines Plakats */
+  position: relative;
+  height: calc(var(--w) * 1.414 + 80px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.fan__item {
+  --x: 0;      /* Verschiebung in Plakatbreiten */
+  --r: 0deg;   /* Drehung */
+  --s: 1;      /* Grösse */
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  width: var(--w);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 120%;
+  transform: translateX(calc(-50% + var(--x) * var(--w))) rotate(var(--r)) scale(var(--s));
+  transition: transform 0.8s var(--ease), filter 0.6s var(--ease), box-shadow 0.6s;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.fan__item img {
+  width: 100%;
+  display: block;
+}
+
+/* Positionen – werden per JS über data-pos gesetzt */
+.fan__item[data-pos="left"]   { --x: -0.55; --r: -12deg; --s: 0.9; z-index: 1; filter: brightness(0.55); cursor: pointer; }
+.fan__item[data-pos="center"] { --x: 0;     --r: 0deg;   --s: 1;   z-index: 3; cursor: default; }
+.fan__item[data-pos="right"]  { --x: 0.55;  --r: 12deg;  --s: 0.9; z-index: 2; filter: brightness(0.55); cursor: pointer; }
+
+.fan__item[data-pos="left"]:hover  { --r: -15deg; filter: brightness(0.8); }
+.fan__item[data-pos="right"]:hover { --r: 15deg;  filter: brightness(0.8); }
+
+@media (max-width: 600px) {
+  .fan__stage { --w: 56vw; }
+  .fan__item[data-pos="left"]  { --x: -0.38; }
+  .fan__item[data-pos="right"] { --x: 0.38; }
+}
+
+/* Mini-Fächer als Vorschaubild in der Projektkarte */
+.work__thumb--fan {
+  position: relative;
+  background: #151515;
+}
+
+.work__thumb--fan img {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 34%;
+  height: auto;
+  object-fit: contain;
+  transform-origin: 50% 120%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  transition: transform 0.6s var(--ease);
+}
+
+.work__thumb--fan img:nth-child(1) { transform: translateX(-100%) rotate(-12deg) scale(0.9); filter: brightness(0.6); }
+.work__thumb--fan img:nth-child(2) { transform: translateX(0%) rotate(12deg) scale(0.9); filter: brightness(0.6); }
+.work__thumb--fan img:nth-child(3) { transform: translateX(-50%); }
+
+.work:hover .work__thumb--fan img:nth-child(1) { transform: translateX(-110%) rotate(-16deg) scale(0.9); }
+.work:hover .work__thumb--fan img:nth-child(2) { transform: translateX(10%) rotate(16deg) scale(0.9); }
+.work:hover .work__thumb--fan img:nth-child(3) { transform: translateX(-50%) scale(1.04); }
+
 /* Video über einer Bildserie: Abstand zu den Fotos */
 .video-feature--spaced {
   margin-bottom: clamp(12px, 2vw, 24px);

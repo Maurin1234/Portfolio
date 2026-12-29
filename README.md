@@ -2,7 +2,7 @@
 
 Persönliche Portfolio-Webseite, entstanden im Modul **Interaktive Medien 5 (Ateliersemester, HS26)** an der FH Graubünden, Multimedia Production.
 
-**Live:** https://maurin1234.github.io/Portfolio/
+**Live:** https://www.maurintomaschett.ch
 **Repository:** https://github.com/Maurin1234/Portfolio
 
 ![Startseite](docs/screenshots/startseite.png)
@@ -81,7 +81,7 @@ Wie kann ein Portfolio die eigene gestalterische Handschrift zeigen, und zwar ni
 | IntersectionObserver API | Reveal, aktive Navigation |
 | YouTube- und Instagram-Embeds | Videos direkt auf der Seite abspielen |
 | Google Fonts | *Archivo* (Titel) und *Inter* (Text) |
-| GitHub Pages | Hosting |
+| Vercel | Hosting mit eigener Domain, automatisches Deployment bei jedem Push |
 
 ---
 
@@ -143,9 +143,9 @@ Danach im Browser `http://localhost:8000` öffnen.
 
 > Ein lokaler Server ist empfohlen. Öffnet man `index.html` direkt per Doppelklick (`file://`), funktionieren die YouTube- und Instagram-Embeds und das Auslesen des Porträts nicht zuverlässig. Für das Porträt gibt es eine Ersatzform.
 
-**Veröffentlichen (GitHub Pages)**
+**Veröffentlichen (Vercel)**
 
-Im Repository unter *Settings → Pages* als Quelle *Deploy from a branch*, Branch `main` und Ordner `/ (root)` wählen. Jeder Push auf `main` aktualisiert die Seite.
+Das Repository ist mit [Vercel](https://vercel.com/) verbunden und unter der eigenen Domain [maurintomaschett.ch](https://www.maurintomaschett.ch) erreichbar. Da es keinen Build-Schritt gibt, liefert Vercel die Dateien direkt aus. Jeder Push auf `main` aktualisiert die Live-Seite automatisch.
 
 ---
 
@@ -175,7 +175,7 @@ Im Repository unter *Settings → Pages* als Quelle *Deploy from a branch*, Bran
 - [CSS-Tricks](https://css-tricks.com/): Flexbox- und Grid-Referenz
 - [Google Fonts](https://fonts.google.com/): Archivo und Inter
 - [YouTube Embed-Parameter](https://developers.google.com/youtube/player_parameters)
-- [GitHub Pages Dokumentation](https://docs.github.com/pages)
+- [Vercel Dokumentation](https://vercel.com/docs)
 - **AI-Coding:** Beim Programmieren habe ich [Claude Code](https://claude.com/claude-code) als Assistenten eingesetzt. Konzept, Gestaltung, Texte, Fotos, Filme und Illustrationen stammen von mir. Die Umsetzung habe ich Schritt für Schritt gesteuert, getestet und angepasst.
 
 Alle gezeigten Bilder, Videos und Illustrationen sind eigene Arbeiten oder Arbeiten, an denen ich beteiligt war. Sie sind urheberrechtlich geschützt (siehe [Impressum](impressum.html)).
